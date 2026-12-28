@@ -4,10 +4,11 @@
    Each luxury site (20 concepts + the Qila Industries flagship) receives its own [data-motion="..."] key.
    ========================================================================== */
 
-/* ── Auto-Slide Featured Collection Reel (native scrollLeft — iOS Safari safe) ── */
+/* ── Auto-Slide Featured Collection Reel (pure translate3d — zero Safari dropout) ── */
 .ks-autoreel-wrap {
   position: relative;
   width: 100%;
+  overflow: hidden;
 }
 .ks-autoreel-wrap::before,
 .ks-autoreel-wrap::after {
@@ -34,34 +35,37 @@
   background: linear-gradient(270deg, var(--ks-bg-2), transparent);
 }
 .ks-autoreel {
-  overflow-x: auto;
-  overflow-y: hidden;
+  overflow: hidden;
   width: 100%;
   padding-block: 10px 22px;
-  scroll-behavior: auto !important;
-  -webkit-overflow-scrolling: touch;
-  touch-action: pan-x pan-y;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  overscroll-behavior-x: none;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
 }
-.ks-autoreel::-webkit-scrollbar {
-  display: none;
+.ks-autoreel:active {
+  cursor: grabbing;
 }
 .ks-autoreel-track {
+  display: grid;
+  width: 100%;
+  overflow: visible;
+}
+.ks-autoreel-set {
+  grid-area: 1 / 1;
   display: flex;
   flex-wrap: nowrap;
   width: max-content;
-}
-.ks-autoreel-set {
-  display: flex;
-  flex: 0 0 auto;
-  flex-wrap: nowrap;
   gap: clamp(14px, 2vw, 26px);
   padding-right: clamp(14px, 2vw, 26px);
+  will-change: transform;
 }
 .ks-autoreel-set > .ks-item {
   flex: 0 0 clamp(238px, 68vw, 330px);
+  opacity: 1 !important;
+  visibility: visible !important;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
 @media (min-width: 641px) {
   .ks-autoreel-set > .ks-item {
