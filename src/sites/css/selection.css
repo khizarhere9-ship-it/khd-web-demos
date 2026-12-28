@@ -1,0 +1,652 @@
+/* ────────────────────────────────────────────────────────────────
+   KH Digital — Collection selection page (/collections/:categoryId)
+   4 new concept directions + the flagship website = 5 websites
+   ──────────────────────────────────────────────────────────────── */
+
+.kc-page {
+  --kc-ink: #14110d;
+  --kc-soft: #5d564c;
+  --kc-line: rgba(20, 17, 13, 0.12);
+  --kc-paper: #f7f3ec;
+  --kc-card: #fffdf9;
+  --kc-gold: #a4762a;
+  background:
+    radial-gradient(1200px 520px at 12% -6%, rgba(196, 146, 66, 0.16), transparent 62%),
+    radial-gradient(900px 420px at 92% 4%, rgba(56, 42, 28, 0.08), transparent 60%),
+    var(--kc-paper);
+  color: var(--kc-ink);
+  padding-bottom: 96px;
+  min-height: 100vh;
+}
+[data-showroom-theme='dark'] .kc-page {
+  --kc-ink: #f4efe6;
+  --kc-soft: #b7ad9d;
+  --kc-line: rgba(244, 239, 230, 0.14);
+  --kc-paper: #0f0e0c;
+  --kc-card: #171512;
+  --kc-gold: #d8b06a;
+  background:
+    radial-gradient(1200px 520px at 12% -6%, rgba(196, 146, 66, 0.14), transparent 62%),
+    radial-gradient(900px 420px at 92% 4%, rgba(255, 255, 255, 0.04), transparent 60%),
+    var(--kc-paper);
+}
+
+.kc-wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ── Breadcrumb + switcher ── */
+.kc-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 30px 0 8px;
+}
+.kc-crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--kc-soft);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.kc-crumb:hover { color: var(--kc-ink); }
+.kc-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.kc-switcher a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--kc-line);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--kc-soft);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+.kc-switcher a:hover { color: var(--kc-ink); border-color: var(--kc-ink); }
+.kc-switcher a[data-active='true'] {
+  background: var(--kc-ink);
+  color: var(--kc-paper);
+  border-color: var(--kc-ink);
+}
+
+/* ── Hero ── */
+.kc-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: 40px;
+  align-items: end;
+  padding: 44px 0 46px;
+  border-bottom: 1px solid var(--kc-line);
+}
+.kc-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--kc-gold);
+  margin: 0 0 18px;
+}
+.kc-eyebrow::before {
+  content: '';
+  width: 26px;
+  height: 1px;
+  background: var(--kc-gold);
+}
+.kc-title {
+  font-family: 'Bodoni Moda', 'Playfair Display', Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(2.3rem, 5.4vw, 4.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  margin: 0 0 20px;
+  text-wrap: balance;
+}
+.kc-title em {
+  font-style: italic;
+  color: var(--kc-gold);
+}
+.kc-lead {
+  font-size: clamp(15px, 1.25vw, 17.5px);
+  line-height: 1.7;
+  color: var(--kc-soft);
+  max-width: 60ch;
+  margin: 0;
+}
+.kc-hero-side {
+  display: grid;
+  gap: 14px;
+}
+.kc-hero-note {
+  border: 1px solid var(--kc-line);
+  border-radius: 18px;
+  padding: 18px 20px;
+  background: color-mix(in srgb, var(--kc-card) 80%, transparent);
+  display: grid;
+  gap: 10px;
+}
+.kc-hero-note strong {
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1;
+}
+.kc-hero-note span {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--kc-soft);
+}
+.kc-swatches {
+  display: flex;
+  gap: 5px;
+}
+.kc-swatches i {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--kc-line);
+}
+.kc-flagship-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: var(--kc-ink);
+  color: var(--kc-paper);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+.kc-flagship-link:hover { transform: translateY(-2px); opacity: 0.94; }
+.kc-flagship-link small {
+  display: block;
+  font-weight: 400;
+  font-size: 11px;
+  opacity: 0.72;
+  margin-top: 2px;
+  letter-spacing: 0.04em;
+}
+
+/* ── Grid of 4 concept cards ── */
+.kc-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 38px 0 22px;
+}
+.kc-section-head h2 {
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+.kc-section-head p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--kc-soft);
+  letter-spacing: 0.02em;
+}
+
+.kc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+}
+
+.kc-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--kc-card);
+  border: 1px solid var(--kc-line);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.45s cubic-bezier(0.22, 0.8, 0.24, 1), box-shadow 0.45s ease, border-color 0.3s ease;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) inset, 0 16px 40px -28px rgba(20, 15, 8, 0.45);
+}
+.kc-card:hover {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--kc-ink) 35%, transparent);
+  box-shadow: 0 28px 60px -30px rgba(20, 15, 8, 0.55);
+}
+.kc-card:focus-visible {
+  outline: 2px solid var(--kc-gold);
+  outline-offset: 3px;
+}
+
+/* mini site preview — each card painted with the concept's own palette + display font */
+.kc-preview {
+  position: relative;
+  height: 250px;
+  padding: 22px 24px;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--p-ink);
+  background: var(--p-bg);
+  font-family: var(--p-display), Georgia, serif;
+}
+.kc-preview::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--p-accent) 46%, transparent), transparent 58%),
+    radial-gradient(90% 80% at 0% 100%, color-mix(in srgb, var(--p-accent2, var(--p-accent)) 30%, transparent), transparent 60%);
+  z-index: -1;
+  opacity: 0.85;
+  transition: transform 0.7s cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+.kc-card:hover .kc-preview::before { transform: scale(1.08); }
+.kc-preview-image {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 52%;
+  overflow: hidden;
+  z-index: -1;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 38%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 38%);
+}
+.kc-preview-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.92) contrast(1.04);
+  transform: scale(1.02);
+  transition: transform 0.9s cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+.kc-card:hover .kc-preview-image img { transform: scale(1.09); }
+
+.kc-preview-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.kc-preview-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: var(--p-ink);
+}
+.kc-preview-mark i {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--p-accent);
+  display: inline-block;
+}
+.kc-preview-tag {
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--p-ink) 26%, transparent);
+  background: color-mix(in srgb, var(--p-bg) 55%, transparent);
+  backdrop-filter: blur(6px);
+  color: var(--p-ink);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+.kc-preview-mid {
+  position: relative;
+  max-width: 66%;
+  display: grid;
+  gap: 8px;
+}
+.kc-preview-house {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--p-accent);
+}
+.kc-preview-title {
+  font-family: var(--p-display), Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(1.55rem, 2.7vw, 2.25rem);
+  line-height: 0.96;
+  letter-spacing: -0.01em;
+  margin: 0;
+  color: var(--p-ink);
+  text-transform: var(--p-case, none);
+  text-wrap: balance;
+}
+.kc-preview-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: 'DM Sans', system-ui, sans-serif;
+}
+.kc-preview-bottom span {
+  font-size: 10.5px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--p-ink) 74%, transparent);
+  font-weight: 600;
+}
+.kc-preview-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--p-accent);
+  color: var(--p-accent-ink, #fff);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--p-accent) 75%, transparent);
+}
+.kc-preview[data-house='swiss'] .kc-preview-btn,
+.kc-preview[data-house='brut'] .kc-preview-btn,
+.kc-preview[data-house='tech'] .kc-preview-btn,
+.kc-preview[data-house='deco'] .kc-preview-btn {
+  border-radius: 4px;
+}
+.kc-preview[data-house='swiss'] .kc-preview-tag,
+.kc-preview[data-house='brut'] .kc-preview-tag { border-radius: 4px; }
+.kc-preview[data-house='deco'] .kc-preview-title { letter-spacing: 0.06em; }
+
+/* card body */
+.kc-card-body {
+  display: grid;
+  gap: 14px;
+  padding: 22px 24px 24px;
+}
+.kc-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+.kc-card-brand {
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.1;
+  margin: 0;
+  letter-spacing: -0.005em;
+}
+.kc-card-tagline {
+  margin: 5px 0 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--kc-soft);
+}
+.kc-card-num {
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--kc-gold);
+  white-space: nowrap;
+  padding-top: 4px;
+}
+.kc-card-about {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--kc-soft);
+}
+.kc-chiprow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.kc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--kc-ink) 6%, transparent);
+  color: var(--kc-ink);
+  border: 1px solid var(--kc-line);
+}
+.kc-chip[data-tone='accent'] {
+  background: color-mix(in srgb, var(--kc-gold) 16%, transparent);
+  border-color: color-mix(in srgb, var(--kc-gold) 36%, transparent);
+}
+.kc-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--kc-line);
+  font-size: 12px;
+  color: var(--kc-soft);
+}
+.kc-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--kc-ink);
+  white-space: nowrap;
+}
+.kc-open svg { transition: transform 0.3s ease; }
+.kc-card:hover .kc-open svg { transform: translate(3px, -3px); }
+
+/* ── Flagship banner ── */
+.kc-flag {
+  margin-top: 34px;
+  border-radius: 26px;
+  overflow: hidden;
+  border: 1px solid var(--kc-line);
+  background: var(--kc-card);
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.45s cubic-bezier(0.22, 0.8, 0.24, 1), box-shadow 0.45s ease;
+  box-shadow: 0 24px 60px -40px rgba(20, 15, 8, 0.5);
+}
+.kc-flag:hover { transform: translateY(-4px); box-shadow: 0 32px 70px -38px rgba(20, 15, 8, 0.55); }
+.kc-flag-media {
+  position: relative;
+  min-height: 260px;
+  overflow: hidden;
+}
+.kc-flag-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+.kc-flag:hover .kc-flag-media img { transform: scale(1.06); }
+.kc-flag-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 40%, rgba(0, 0, 0, 0.28));
+}
+.kc-flag-badge {
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  z-index: 1;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(15, 13, 10, 0.72);
+  color: #f6f0e4;
+  backdrop-filter: blur(8px);
+}
+.kc-flag-body {
+  padding: 30px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+.kc-flag-kicker {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--kc-gold);
+}
+.kc-flag-brand {
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  line-height: 1.05;
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+.kc-flag-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--kc-soft);
+  max-width: 58ch;
+}
+.kc-flag-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding-top: 6px;
+  font-size: 12.5px;
+  color: var(--kc-soft);
+}
+.kc-flag-cta {
+  margin-top: 6px;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--kc-ink);
+  color: var(--kc-paper);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* ── Bottom CTA strip ── */
+.kc-strip {
+  margin-top: 44px;
+  border-radius: 26px;
+  padding: 30px 34px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  background: linear-gradient(120deg, #1b1611 0%, #2a2118 55%, #3a2b17 100%);
+  color: #f6efe2;
+}
+.kc-strip h3 {
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+  margin: 0 0 6px;
+  letter-spacing: -0.005em;
+}
+.kc-strip p { margin: 0; font-size: 13.5px; line-height: 1.6; color: rgba(246, 239, 226, 0.72); max-width: 56ch; }
+.kc-strip a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: 999px;
+  background: #e7c98b;
+  color: #1b140c;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+.kc-strip a:hover { transform: translateY(-2px); background: #f2d9a4; }
+
+/* ── Loading fallback ── */
+.kc-loading {
+  min-height: 60vh;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8a7f6f;
+}
+
+/* ── Responsive ── */
+@media (max-width: 980px) {
+  .kc-hero { grid-template-columns: 1fr; gap: 26px; padding: 30px 0 34px; align-items: start; }
+  .kc-hero-side { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+  .kc-flag { grid-template-columns: 1fr; }
+  .kc-flag-media { min-height: 210px; }
+}
+@media (max-width: 760px) {
+  .kc-grid { grid-template-columns: 1fr; gap: 20px; }
+  .kc-wrap { padding: 0 18px; }
+  .kc-preview { height: 214px; padding: 18px; }
+  .kc-preview-mid { max-width: 72%; }
+  .kc-card-body { padding: 18px 18px 20px; }
+  .kc-switcher { display: none; }
+  .kc-strip { padding: 24px 22px; }
+  .kc-flag-body { padding: 22px 20px 24px; }
+}
+@media (max-width: 520px) {
+  .kc-hero-side { grid-template-columns: 1fr; }
+  .kc-card-head { flex-direction: column-reverse; gap: 4px; }
+  .kc-preview-image { width: 56%; opacity: 0.9; }
+  .kc-preview-mid { max-width: 70%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kc-card, .kc-card:hover, .kc-flag, .kc-flag:hover { transform: none; transition: none; }
+}

@@ -1,0 +1,40 @@
+/**
+ * Shared theme bridge.
+ * - Showroom tokens live in src/styles/showroom.css.
+ * - The 13 redesigned industry tokens live in src/styles/industries.css.
+ * - k_H Restaurant Light Mode bridge is intentionally preserved byte-for-byte in behaviour.
+ */
+[data-brand],
+[data-showroom-theme] {
+  transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease;
+}
+
+/* k_H Restaurant Complementary Light Mode (Preserves #D7192D red & #FFC928 yellow) */
+[data-brand="restaurant"][data-theme="light"] {
+  --kh-bg-canvas: #F7F2E9;
+  --kh-surface-1: #EFE7D9;
+  --kh-surface-2: #E6DCCB;
+  --kh-text-primary: #141414;
+  --kh-text-secondary: #3A342C;
+  --kh-text-muted: #5C5347;
+  --kh-border-subtle: rgba(20, 20, 20, 0.14);
+  --kh-border-strong: rgba(20, 20, 20, 0.28);
+}
+[data-brand="restaurant"][data-theme="light"] .bg-\[\#0d111a\]\/95,
+[data-brand="restaurant"][data-theme="light"] .bg-kh-red,
+[data-brand="restaurant"][data-theme="light"] .bg-black\/80,
+[data-brand="restaurant"][data-theme="light"] .bg-kh-black\/85 {
+  color: #F5F1E9 !important;
+}
+[data-brand="restaurant"][data-theme="light"] .bg-kh-red .text-kh-cream,
+[data-brand="restaurant"][data-theme="light"] .bg-\[\#0d111a\]\/95 .text-kh-cream,
+[data-brand="restaurant"][data-theme="light"] .group .absolute .text-kh-cream {
+  color: #F5F1E9 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-brand],
+  [data-showroom-theme] {
+    transition: none !important;
+  }
+}

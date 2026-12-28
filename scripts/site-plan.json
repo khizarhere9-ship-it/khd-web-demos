@@ -1,0 +1,1509 @@
+[
+ {
+  "i": 0,
+  "category": "restaurant",
+  "variant": 1,
+  "slug": "tandoor-ember",
+  "brand": "Tandoor & Ember",
+  "house": "brut",
+  "hero": "poster",
+  "cartStyle": "drawer",
+  "cartLabel": "Bag",
+  "display": "Rozha One",
+  "body": "Public Sans",
+  "defaultTheme": "light",
+  "light": [
+   "#F3E7D3",
+   "#22150D",
+   "#C8391B"
+  ],
+  "dark": [
+   "#1A120D",
+   "#F5E8D6",
+   "#F26B2E"
+  ],
+  "hint": "Smoky desi charcoal grill & karahi house in Karachi; loud, fiery, bold street-food energy."
+ },
+ {
+  "i": 1,
+  "category": "restaurant",
+  "variant": 2,
+  "slug": "sazon-street",
+  "brand": "Sazón Street",
+  "house": "zine",
+  "hero": "collage",
+  "cartStyle": "tray",
+  "cartLabel": "Order",
+  "display": "Pacifico",
+  "body": "Heebo",
+  "defaultTheme": "light",
+  "light": [
+   "#FFF3D6",
+   "#1E1A17",
+   "#D92B4B"
+  ],
+  "dark": [
+   "#17120F",
+   "#FFF1DC",
+   "#FFB627"
+  ],
+  "hint": "Mexican street taqueria & cantina; playful, sunny, salsa & lime energy."
+ },
+ {
+  "i": 2,
+  "category": "restaurant",
+  "variant": 3,
+  "slug": "mori-ramen",
+  "brand": "Mori Ramen Bar",
+  "house": "noir",
+  "hero": "immersive",
+  "cartStyle": "dock",
+  "cartLabel": "Dock",
+  "display": "Bowlby One",
+  "body": "Onest",
+  "defaultTheme": "dark",
+  "light": [
+   "#F4EFE6",
+   "#1A1410",
+   "#B8321C"
+  ],
+  "dark": [
+   "#0F0E0C",
+   "#F3EADB",
+   "#E0532F"
+  ],
+  "hint": "Late-night ramen & izakaya; moody, cinematic, steam-and-neon Tokyo alley feel."
+ },
+ {
+  "i": 3,
+  "category": "restaurant",
+  "variant": 4,
+  "slug": "basil-burn",
+  "brand": "Basil & Burn",
+  "house": "maison",
+  "hero": "slider",
+  "cartStyle": "sheet",
+  "cartLabel": "Basket",
+  "display": "Bellefair",
+  "body": "Readex Pro",
+  "defaultTheme": "dark",
+  "light": [
+   "#F7F2E7",
+   "#232A1B",
+   "#5F6F2A"
+  ],
+  "dark": [
+   "#14170F",
+   "#F4F1E4",
+   "#B7C95A"
+  ],
+  "hint": "Wood-fired Italian trattoria; slow evenings, olive groves, quiet confidence."
+ },
+ {
+  "i": 4,
+  "category": "clothing",
+  "variant": 1,
+  "slug": "loom-linen",
+  "brand": "Loom & Linen",
+  "house": "botanic",
+  "hero": "split",
+  "cartStyle": "ticket",
+  "cartLabel": "Tote",
+  "display": "Tenor Sans",
+  "body": "Raleway",
+  "defaultTheme": "light",
+  "light": [
+   "#F4EFE6",
+   "#2A2B25",
+   "#5E7A5A"
+  ],
+  "dark": [
+   "#1B1E19",
+   "#EFEDE3",
+   "#A8C3A0"
+  ],
+  "hint": "Slow-fashion natural linen label; calm, tactile, earthy and sustainable."
+ },
+ {
+  "i": 5,
+  "category": "clothing",
+  "variant": 2,
+  "slug": "sable-row",
+  "brand": "Sable Row",
+  "house": "kinetic",
+  "hero": "ticker",
+  "cartStyle": "panel",
+  "cartLabel": "Bag",
+  "display": "Big Shoulders Display",
+  "body": "DM Sans",
+  "defaultTheme": "dark",
+  "light": [
+   "#F1F1EE",
+   "#111113",
+   "#F25A22"
+  ],
+  "dark": [
+   "#0D0D0F",
+   "#F4F4F0",
+   "#FF6A2B"
+  ],
+  "hint": "Streetwear drop house; loud, fast, bold graphics, limited weekly drops."
+ },
+ {
+  "i": 6,
+  "category": "clothing",
+  "variant": 3,
+  "slug": "mehr-couture",
+  "brand": "Mehr Couture",
+  "house": "deco",
+  "hero": "arch",
+  "cartStyle": "drawer",
+  "cartLabel": "Tote",
+  "display": "Cinzel Decorative",
+  "body": "Work Sans",
+  "defaultTheme": "dark",
+  "light": [
+   "#F7EDE2",
+   "#2A1417",
+   "#9B2335"
+  ],
+  "dark": [
+   "#1B0F12",
+   "#F6E8D2",
+   "#D8A24A",
+   "#1B0F12"
+  ],
+  "hint": "Pakistani bridal & formal couture atelier; royal zardozi, crimson and antique gold."
+ },
+ {
+  "i": 7,
+  "category": "clothing",
+  "variant": 4,
+  "slug": "norr-studio",
+  "brand": "Norr Studio",
+  "house": "swiss",
+  "hero": "type",
+  "cartStyle": "tray",
+  "cartLabel": "Bag",
+  "display": "Archivo",
+  "body": "Source Sans 3",
+  "defaultTheme": "light",
+  "light": [
+   "#EEF0F2",
+   "#10151B",
+   "#2D5BFF"
+  ],
+  "dark": [
+   "#0F141A",
+   "#EEF1F4",
+   "#7FA1FF"
+  ],
+  "hint": "Scandinavian capsule essentials; grid-tight, minimal, cool Nordic blue."
+ },
+ {
+  "i": 8,
+  "category": "jewellery",
+  "variant": 1,
+  "slug": "kohinoor-atelier",
+  "brand": "Kohinoor Atelier",
+  "house": "deco",
+  "hero": "frame",
+  "cartStyle": "dock",
+  "cartLabel": "Bag",
+  "display": "Cormorant SC",
+  "body": "Figtree",
+  "defaultTheme": "dark",
+  "light": [
+   "#F6F0E4",
+   "#12241E",
+   "#1F6B57"
+  ],
+  "dark": [
+   "#0B1F1A",
+   "#F3E9D2",
+   "#E0B45C",
+   "#10231D"
+  ],
+  "hint": "Heritage kundan, polki and royal commissions; emerald velvet and gold leaf."
+ },
+ {
+  "i": 9,
+  "category": "jewellery",
+  "variant": 2,
+  "slug": "vera-vow",
+  "brand": "Vera & Vow",
+  "house": "maison",
+  "hero": "slider",
+  "cartStyle": "sheet",
+  "cartLabel": "Wishlist",
+  "display": "Cormorant Infant",
+  "body": "Be Vietnam Pro",
+  "defaultTheme": "light",
+  "light": [
+   "#FAF6F4",
+   "#221C1F",
+   "#A86473"
+  ],
+  "dark": [
+   "#171316",
+   "#F5EEF0",
+   "#E7B2BE"
+  ],
+  "hint": "Modern bridal diamonds & proposal rings; soft blush, refined and intimate."
+ },
+ {
+  "i": 10,
+  "category": "jewellery",
+  "variant": 3,
+  "slug": "lune-argent",
+  "brand": "Lune Argent",
+  "house": "lumen",
+  "hero": "duo",
+  "cartStyle": "ticket",
+  "cartLabel": "Order",
+  "display": "Prata",
+  "body": "Roboto",
+  "defaultTheme": "light",
+  "light": [
+   "#F1F0F7",
+   "#1D1C2B",
+   "#6C63C9"
+  ],
+  "dark": [
+   "#12121C",
+   "#ECECF7",
+   "#A79BFF"
+  ],
+  "hint": "Silver, pearl & moonstone everyday fine jewellery; iridescent, dreamy, glassy."
+ },
+ {
+  "i": 11,
+  "category": "jewellery",
+  "variant": 4,
+  "slug": "ratan-house",
+  "brand": "Ratan House",
+  "house": "noir",
+  "hero": "arch",
+  "cartStyle": "panel",
+  "cartLabel": "Bag",
+  "display": "Marcellus SC",
+  "body": "Chivo",
+  "defaultTheme": "dark",
+  "light": [
+   "#F5F1E9",
+   "#1B2229",
+   "#B45F1D"
+  ],
+  "dark": [
+   "#11161B",
+   "#EFE9DF",
+   "#F0A500"
+  ],
+  "hint": "Coloured gemstones & bespoke gifting; dark slate showroom with topaz amber glow."
+ },
+ {
+  "i": 12,
+  "category": "salon",
+  "variant": 1,
+  "slug": "fade-theory",
+  "brand": "Fade Theory",
+  "house": "brut",
+  "hero": "poster",
+  "cartStyle": "drawer",
+  "cartLabel": "Bag",
+  "display": "Fjalla One",
+  "body": "Vazirmatn",
+  "defaultTheme": "dark",
+  "light": [
+   "#F3EEE5",
+   "#1A1613",
+   "#A33B2A"
+  ],
+  "dark": [
+   "#12100E",
+   "#F2EDE4",
+   "#D9A441"
+  ],
+  "hint": "Precision barbershop & grooming club; brass, leather, sharp fades, old-school posters."
+ },
+ {
+  "i": 13,
+  "category": "salon",
+  "variant": 2,
+  "slug": "bloom-room",
+  "brand": "Bloom Room",
+  "house": "riviera",
+  "hero": "split",
+  "cartStyle": "tray",
+  "cartLabel": "Book",
+  "display": "Yeseva One",
+  "body": "Rubik",
+  "defaultTheme": "light",
+  "light": [
+   "#FBF1EC",
+   "#33211E",
+   "#D45D6E"
+  ],
+  "dark": [
+   "#1E1517",
+   "#FBEDE8",
+   "#F28C9A"
+  ],
+  "hint": "Floral beauty studio for facials, brows & glow rituals; blush, petals, soft arches."
+ },
+ {
+  "i": 14,
+  "category": "salon",
+  "variant": 3,
+  "slug": "nail-alchemy",
+  "brand": "Nail Alchemy",
+  "house": "lumen",
+  "hero": "collage",
+  "cartStyle": "dock",
+  "cartLabel": "Dock",
+  "display": "Poiret One",
+  "body": "Hind",
+  "defaultTheme": "light",
+  "light": [
+   "#F6F2F8",
+   "#241C2E",
+   "#A347E0"
+  ],
+  "dark": [
+   "#15101D",
+   "#F3EDFA",
+   "#D08CFF"
+  ],
+  "hint": "Nail art bar & lounge; glossy gel colour, chrome, playful luxury."
+ },
+ {
+  "i": 15,
+  "category": "salon",
+  "variant": 4,
+  "slug": "crown-comb",
+  "brand": "Crown & Comb",
+  "house": "zine",
+  "hero": "slider",
+  "cartStyle": "sheet",
+  "cartLabel": "Basket",
+  "display": "Caveat",
+  "body": "Red Hat Text",
+  "defaultTheme": "light",
+  "light": [
+   "#FDF0DC",
+   "#26160C",
+   "#D2541E"
+  ],
+  "dark": [
+   "#1C120C",
+   "#FCEEDF",
+   "#F58B4C"
+  ],
+  "hint": "Hair studio & hair spa for cuts, colour and treatments; warm peach, friendly and bright."
+ },
+ {
+  "i": 16,
+  "category": "perfume",
+  "variant": 1,
+  "slug": "attar-ash",
+  "brand": "Attar & Ash",
+  "house": "cinema",
+  "hero": "immersive",
+  "cartStyle": "ticket",
+  "cartLabel": "Reserve",
+  "display": "Amiri",
+  "body": "Noto Sans",
+  "defaultTheme": "dark",
+  "light": [
+   "#F4ECE0",
+   "#1F1611",
+   "#8A4B1F"
+  ],
+  "dark": [
+   "#120D0B",
+   "#F3E5D2",
+   "#C98A3B",
+   "#120D0B"
+  ],
+  "hint": "Oud, attar & smoke; oriental artisanal perfumery, incense and midnight gold."
+ },
+ {
+  "i": 17,
+  "category": "perfume",
+  "variant": 2,
+  "slug": "maison-vireo",
+  "brand": "Maison Vireo",
+  "house": "botanic",
+  "hero": "collage",
+  "cartStyle": "panel",
+  "cartLabel": "Scent Bag",
+  "display": "EB Garamond",
+  "body": "Comfortaa",
+  "defaultTheme": "light",
+  "light": [
+   "#EEF2E6",
+   "#1F2A1D",
+   "#4E7A3E"
+  ],
+  "dark": [
+   "#111710",
+   "#EAF0E2",
+   "#A3C77F"
+  ],
+  "hint": "Botanical niche fragrance from leaves, fig and vetiver; green, airy, garden-like."
+ },
+ {
+  "i": 18,
+  "category": "perfume",
+  "variant": 3,
+  "slug": "sillage-society",
+  "brand": "Sillage Society",
+  "house": "swiss",
+  "hero": "type",
+  "cartStyle": "drawer",
+  "cartLabel": "Bag",
+  "display": "Oxanium",
+  "body": "Tajawal",
+  "defaultTheme": "light",
+  "light": [
+   "#EBE9E4",
+   "#121212",
+   "#3B4EFF"
+  ],
+  "dark": [
+   "#0F1014",
+   "#F0EFEA",
+   "#9AA6FF"
+  ],
+  "hint": "Modern unisex eau de parfum label; bold, graphic, electric blue on stone."
+ },
+ {
+  "i": 19,
+  "category": "perfume",
+  "variant": 4,
+  "slug": "zephyr-co",
+  "brand": "Zephyr & Co.",
+  "house": "riviera",
+  "hero": "duo",
+  "cartStyle": "tray",
+  "cartLabel": "Tote",
+  "display": "Libre Caslon Display",
+  "body": "Karla",
+  "defaultTheme": "light",
+  "light": [
+   "#F0F7F6",
+   "#14302E",
+   "#E97A2E",
+   "#14302E"
+  ],
+  "dark": [
+   "#0C1A1C",
+   "#E9F5F2",
+   "#FFB25C"
+  ],
+  "hint": "Fresh citrus & sea-salt colognes; sea mist, orange groves, effortless coastal ease."
+ },
+ {
+  "i": 20,
+  "category": "gym",
+  "variant": 1,
+  "slug": "pulse-athletic",
+  "brand": "Pulse Athletic Club",
+  "house": "kinetic",
+  "hero": "ticker",
+  "cartStyle": "dock",
+  "cartLabel": "Dock",
+  "display": "Squada One",
+  "body": "IBM Plex Sans",
+  "defaultTheme": "light",
+  "light": [
+   "#F4F4EF",
+   "#0F1110",
+   "#FF2E63"
+  ],
+  "dark": [
+   "#0D0D10",
+   "#F5F5F2",
+   "#FF4D7D"
+  ],
+  "hint": "Boutique HIIT & rhythm cycling club; high-energy pink pulse, music-driven."
+ },
+ {
+  "i": 21,
+  "category": "gym",
+  "variant": 2,
+  "slug": "kettle-iron",
+  "brand": "Kettle & Iron",
+  "house": "brut",
+  "hero": "poster",
+  "cartStyle": "sheet",
+  "cartLabel": "Basket",
+  "display": "Alfa Slab One",
+  "body": "Albert Sans",
+  "defaultTheme": "dark",
+  "light": [
+   "#F2EFE9",
+   "#1A1613",
+   "#C99512"
+  ],
+  "dark": [
+   "#17140F",
+   "#F2ECE2",
+   "#F2C230"
+  ],
+  "hint": "Raw strength & conditioning gym; heavy iron, industrial yellow on charcoal."
+ },
+ {
+  "i": 22,
+  "category": "gym",
+  "variant": 3,
+  "slug": "vault-combat",
+  "brand": "Vault Combat Lab",
+  "house": "tech",
+  "hero": "frame",
+  "cartStyle": "ticket",
+  "cartLabel": "Pass",
+  "display": "Black Ops One",
+  "body": "Gabarito",
+  "defaultTheme": "dark",
+  "light": [
+   "#EEF1EF",
+   "#0E1311",
+   "#0B7A4B"
+  ],
+  "dark": [
+   "#0B0E0D",
+   "#E9EFEA",
+   "#3EF08C"
+  ],
+  "hint": "Boxing, Muay Thai & MMA lab; fight-night HUD, acid green telemetry."
+ },
+ {
+  "i": 23,
+  "category": "gym",
+  "variant": 4,
+  "slug": "flow-form",
+  "brand": "Flow & Form",
+  "house": "lumen",
+  "hero": "split",
+  "cartStyle": "panel",
+  "cartLabel": "Kit",
+  "display": "Quicksand",
+  "body": "Poppins",
+  "defaultTheme": "light",
+  "light": [
+   "#F4F0E8",
+   "#27302A",
+   "#E69A73",
+   "#2B1B12"
+  ],
+  "dark": [
+   "#141915",
+   "#EEF2EA",
+   "#E9B48E"
+  ],
+  "hint": "Yoga, Pilates & mobility studio; soft apricot calm, breath and balance."
+ },
+ {
+  "i": 24,
+  "category": "real-estate",
+  "variant": 1,
+  "slug": "mera-ghar",
+  "brand": "Mera Ghar Estates",
+  "house": "swiss",
+  "hero": "split",
+  "cartStyle": "drawer",
+  "cartLabel": "Shortlist",
+  "display": "Reem Kufi",
+  "body": "Kumbh Sans",
+  "defaultTheme": "light",
+  "light": [
+   "#F6F3EC",
+   "#132018",
+   "#0E7C66"
+  ],
+  "dark": [
+   "#0D1512",
+   "#EEF2EC",
+   "#4FC3A1"
+  ],
+  "hint": "Trusted homes & plots for Pakistani families; clear, honest, green and grounded."
+ },
+ {
+  "i": 25,
+  "category": "real-estate",
+  "variant": 2,
+  "slug": "skyline-keys",
+  "brand": "Skyline & Keys",
+  "house": "cinema",
+  "hero": "slider",
+  "cartStyle": "tray",
+  "cartLabel": "Saved",
+  "display": "Abril Fatface",
+  "body": "Manrope",
+  "defaultTheme": "dark",
+  "light": [
+   "#F4F1EA",
+   "#101624",
+   "#B8862B",
+   "#F7EFE0"
+  ],
+  "dark": [
+   "#0B0F17",
+   "#F1ECE2",
+   "#E7B24C"
+  ],
+  "hint": "Luxury high-rise & waterfront penthouses; midnight blue, gold skyline, cinematic."
+ },
+ {
+  "i": 26,
+  "category": "real-estate",
+  "variant": 3,
+  "slug": "canal-court",
+  "brand": "Canal Court Realty",
+  "house": "maison",
+  "hero": "arch",
+  "cartStyle": "dock",
+  "cartLabel": "Shortlist",
+  "display": "Libre Baskerville",
+  "body": "Mulish",
+  "defaultTheme": "light",
+  "light": [
+   "#F7EFE3",
+   "#2A1D13",
+   "#8A3B2E"
+  ],
+  "dark": [
+   "#17110E",
+   "#F4E9DB",
+   "#D98E6A"
+  ],
+  "hint": "Lahore canal-belt homes & commercial spaces; sandstone, brick red, old-money calm."
+ },
+ {
+  "i": 27,
+  "category": "real-estate",
+  "variant": 4,
+  "slug": "haven-hand",
+  "brand": "Haven & Hand",
+  "house": "riviera",
+  "hero": "collage",
+  "cartStyle": "sheet",
+  "cartLabel": "Saved",
+  "display": "Zilla Slab",
+  "body": "Mukta",
+  "defaultTheme": "light",
+  "light": [
+   "#EDF1E4",
+   "#20281A",
+   "#D2683C"
+  ],
+  "dark": [
+   "#141910",
+   "#EEF2E6",
+   "#F0955E"
+  ],
+  "hint": "Rentals, home staging & management; friendly sage and terracotta, human touch."
+ },
+ {
+  "i": 28,
+  "category": "architecture",
+  "variant": 1,
+  "slug": "khatt-architects",
+  "brand": "Khatt Architects",
+  "house": "swiss",
+  "hero": "type",
+  "cartStyle": "ticket",
+  "cartLabel": "Brief",
+  "display": "Bebas Neue",
+  "body": "Instrument Sans",
+  "defaultTheme": "light",
+  "light": [
+   "#F1F0EC",
+   "#101010",
+   "#E3352B"
+  ],
+  "dark": [
+   "#0F0F0F",
+   "#F1F0EC",
+   "#FF5A45"
+  ],
+  "hint": "Minimalist residential & cultural architecture; one red line on crisp paper."
+ },
+ {
+  "i": 29,
+  "category": "architecture",
+  "variant": 2,
+  "slug": "atelier-mitti",
+  "brand": "Atelier Mitti",
+  "house": "botanic",
+  "hero": "duo",
+  "cartStyle": "panel",
+  "cartLabel": "Brief",
+  "display": "Young Serif",
+  "body": "Open Sans",
+  "defaultTheme": "light",
+  "light": [
+   "#F1E8DB",
+   "#2B1D12",
+   "#9C4A24"
+  ],
+  "dark": [
+   "#18120D",
+   "#F1E6D6",
+   "#D98B5C"
+  ],
+  "hint": "Earth, mud-brick & sustainable design; raw clay, lime plaster, soft organic curves."
+ },
+ {
+  "i": 30,
+  "category": "architecture",
+  "variant": 3,
+  "slug": "vista-studio",
+  "brand": "Vista Studio",
+  "house": "noir",
+  "hero": "immersive",
+  "cartStyle": "drawer",
+  "cartLabel": "Brief",
+  "display": "Forum",
+  "body": "Overpass",
+  "defaultTheme": "dark",
+  "light": [
+   "#F2EFE6",
+   "#161C1A",
+   "#4E7B68"
+  ],
+  "dark": [
+   "#0F1413",
+   "#EDEBE4",
+   "#D6B36A"
+  ],
+  "hint": "Landscape, resort & hospitality design; deep green-slate, sand gold, wide horizons."
+ },
+ {
+  "i": 31,
+  "category": "architecture",
+  "variant": 4,
+  "slug": "brick-bone",
+  "brand": "Brick & Bone",
+  "house": "brut",
+  "hero": "ticker",
+  "cartStyle": "tray",
+  "cartLabel": "Brief",
+  "display": "Oswald",
+  "body": "Almarai",
+  "defaultTheme": "light",
+  "light": [
+   "#E9E7E3",
+   "#151515",
+   "#E4572E"
+  ],
+  "dark": [
+   "#101011",
+   "#ECEAE6",
+   "#FF6B4A"
+  ],
+  "hint": "Adaptive reuse & industrial interiors; raw concrete, exposed brick, loud craft."
+ },
+ {
+  "i": 32,
+  "category": "clinic",
+  "variant": 1,
+  "slug": "sehat-dental",
+  "brand": "Sehat Dental Studio",
+  "house": "lumen",
+  "hero": "split",
+  "cartStyle": "dock",
+  "cartLabel": "Plan",
+  "display": "Gilda Display",
+  "body": "Plus Jakarta Sans",
+  "defaultTheme": "light",
+  "light": [
+   "#F0F7FA",
+   "#10242C",
+   "#1FA6C9"
+  ],
+  "dark": [
+   "#0C171C",
+   "#E9F4F7",
+   "#56D6F2"
+  ],
+  "hint": "Gentle modern dentistry; clean icy aqua, calm tech, anxiety-free visits."
+ },
+ {
+  "i": 33,
+  "category": "clinic",
+  "variant": 2,
+  "slug": "noor-clinic",
+  "brand": "Noor Women & Child Clinic",
+  "house": "riviera",
+  "hero": "arch",
+  "cartStyle": "sheet",
+  "cartLabel": "Care List",
+  "display": "Cardo",
+  "body": "Barlow",
+  "defaultTheme": "light",
+  "light": [
+   "#FBF2EC",
+   "#2C1F22",
+   "#8A5CC7"
+  ],
+  "dark": [
+   "#17121D",
+   "#F6EEF7",
+   "#C9A2F5"
+  ],
+  "hint": "Obstetrics, paediatrics & family care for women and children; warm lilac and peach."
+ },
+ {
+  "i": 34,
+  "category": "clinic",
+  "variant": 3,
+  "slug": "kinetic-physio",
+  "brand": "Kinetic Physio & Rehab",
+  "house": "tech",
+  "hero": "slider",
+  "cartStyle": "ticket",
+  "cartLabel": "Booking",
+  "display": "Rajdhani",
+  "body": "Urbanist",
+  "defaultTheme": "light",
+  "light": [
+   "#EEF3F6",
+   "#0E1A22",
+   "#00A896"
+  ],
+  "dark": [
+   "#0C1418",
+   "#E9F1F5",
+   "#33D6C0"
+  ],
+  "hint": "Sports physiotherapy & recovery; performance data, movement graphs, athletic teal."
+ },
+ {
+  "i": 35,
+  "category": "clinic",
+  "variant": 4,
+  "slug": "derma-lab",
+  "brand": "Derma Lab",
+  "house": "botanic",
+  "hero": "duo",
+  "cartStyle": "panel",
+  "cartLabel": "Kit",
+  "display": "Josefin Sans",
+  "body": "Lexend",
+  "defaultTheme": "light",
+  "light": [
+   "#F5F2F0",
+   "#221E1F",
+   "#D4557A"
+  ],
+  "dark": [
+   "#161113",
+   "#F5EDEF",
+   "#F58BA8"
+  ],
+  "hint": "Dermatology, lasers & skin science; clinical softness with a rose accent."
+ },
+ {
+  "i": 36,
+  "category": "education",
+  "variant": 1,
+  "slug": "iqra-stem",
+  "brand": "Iqra STEM School",
+  "house": "swiss",
+  "hero": "type",
+  "cartStyle": "drawer",
+  "cartLabel": "Enrol",
+  "display": "Unbounded",
+  "body": "Montserrat",
+  "defaultTheme": "light",
+  "light": [
+   "#F4F6F8",
+   "#101828",
+   "#4A3AFF"
+  ],
+  "dark": [
+   "#0B1020",
+   "#EEF2FA",
+   "#8C86FF"
+  ],
+  "hint": "Coding, robotics & science school for curious minds; electric indigo, lab-clean grid."
+ },
+ {
+  "i": 37,
+  "category": "education",
+  "variant": 2,
+  "slug": "little-sprouts",
+  "brand": "Little Sprouts Montessori",
+  "house": "zine",
+  "hero": "collage",
+  "cartStyle": "tray",
+  "cartLabel": "Apply",
+  "display": "Titan One",
+  "body": "Jost",
+  "defaultTheme": "light",
+  "light": [
+   "#FFF6E5",
+   "#231A0E",
+   "#3FA66A"
+  ],
+  "dark": [
+   "#14130F",
+   "#FFF4DE",
+   "#7ED9A0"
+  ],
+  "hint": "Play-based early years Montessori; butter cream, sprout green, hand-drawn joy."
+ },
+ {
+  "i": 38,
+  "category": "education",
+  "variant": 3,
+  "slug": "apex-prep",
+  "brand": "Apex Prep Academy",
+  "house": "deco",
+  "hero": "arch",
+  "cartStyle": "dock",
+  "cartLabel": "Enrol",
+  "display": "Cinzel",
+  "body": "Inter",
+  "defaultTheme": "dark",
+  "light": [
+   "#F5F0E6",
+   "#141D31",
+   "#C9973A",
+   "#141D31"
+  ],
+  "dark": [
+   "#0D1424",
+   "#F2EADB",
+   "#D9A84E"
+  ],
+  "hint": "A-Levels & university prep academy; navy blazer, gold crest, academic tradition."
+ },
+ {
+  "i": 39,
+  "category": "education",
+  "variant": 4,
+  "slug": "skillforge",
+  "brand": "SkillForge Institute",
+  "house": "tech",
+  "hero": "ticker",
+  "cartStyle": "sheet",
+  "cartLabel": "Kit",
+  "display": "JetBrains Mono",
+  "body": "Nunito Sans",
+  "defaultTheme": "dark",
+  "light": [
+   "#F3F1ED",
+   "#121517",
+   "#E05A00"
+  ],
+  "dark": [
+   "#0D1113",
+   "#E9EFEF",
+   "#FF8A00"
+  ],
+  "hint": "IT & vocational skills bootcamp; terminal-style, forge orange, career-focused."
+ },
+ {
+  "i": 40,
+  "category": "hotel",
+  "variant": 1,
+  "slug": "sarai-heritage",
+  "brand": "Sarai Heritage",
+  "house": "maison",
+  "hero": "slider",
+  "cartStyle": "ticket",
+  "cartLabel": "Reserve",
+  "display": "Volkhov",
+  "body": "Assistant",
+  "defaultTheme": "light",
+  "light": [
+   "#F5EDE0",
+   "#241A14",
+   "#8E5A2B"
+  ],
+  "dark": [
+   "#17120F",
+   "#F4E9D8",
+   "#C99A4B"
+  ],
+  "hint": "Restored haveli boutique hotel in the old city; carved courtyards, brass and story."
+ },
+ {
+  "i": 41,
+  "category": "hotel",
+  "variant": 2,
+  "slug": "casa-palma",
+  "brand": "Casa Palma",
+  "house": "riviera",
+  "hero": "immersive",
+  "cartStyle": "panel",
+  "cartLabel": "Reserve",
+  "display": "Gloock",
+  "body": "Schibsted Grotesk",
+  "defaultTheme": "light",
+  "light": [
+   "#FBF4E8",
+   "#173A34",
+   "#E8674A"
+  ],
+  "dark": [
+   "#10201F",
+   "#F6EFE2",
+   "#FF9776"
+  ],
+  "hint": "Mediterranean coastal resort; palm shade, coral sunsets, arches and sea breeze."
+ },
+ {
+  "i": 42,
+  "category": "hotel",
+  "variant": 3,
+  "slug": "summit-lodge",
+  "brand": "Summit Lodge",
+  "house": "cinema",
+  "hero": "frame",
+  "cartStyle": "drawer",
+  "cartLabel": "Stay",
+  "display": "Staatliches",
+  "body": "Lato",
+  "defaultTheme": "dark",
+  "light": [
+   "#F1F3F4",
+   "#101820",
+   "#1E6B9B"
+  ],
+  "dark": [
+   "#0E1418",
+   "#ECEFEE",
+   "#6FD3F2"
+  ],
+  "hint": "Hunza mountain lodge above the clouds; glacier blue, pine fires, wide-screen peaks."
+ },
+ {
+  "i": 43,
+  "category": "hotel",
+  "variant": 4,
+  "slug": "mint-mango",
+  "brand": "Mint & Mango Retreat",
+  "house": "botanic",
+  "hero": "duo",
+  "cartStyle": "tray",
+  "cartLabel": "Book",
+  "display": "DM Serif Text",
+  "body": "Exo 2",
+  "defaultTheme": "light",
+  "light": [
+   "#EFF6E9",
+   "#1B2A1E",
+   "#F29E38"
+  ],
+  "dark": [
+   "#101A13",
+   "#ECF4E8",
+   "#FFB55C"
+  ],
+  "hint": "Garden wellness & slow-living stay; mint leaves, ripe mango, morning yoga."
+ },
+ {
+  "i": 44,
+  "category": "travel",
+  "variant": 1,
+  "slug": "safar-nomads",
+  "brand": "Safar Nomads",
+  "house": "kinetic",
+  "hero": "ticker",
+  "cartStyle": "dock",
+  "cartLabel": "Trip Bag",
+  "display": "Teko",
+  "body": "Cairo",
+  "defaultTheme": "dark",
+  "light": [
+   "#F4EFE3",
+   "#16221B",
+   "#E06A1F"
+  ],
+  "dark": [
+   "#101512",
+   "#F1EFE7",
+   "#FFC43D"
+  ],
+  "hint": "Northern Pakistan adventure tours (Hunza, Skardu, Fairy Meadows); mountain roads, kinetic energy."
+ },
+ {
+  "i": 45,
+  "category": "travel",
+  "variant": 2,
+  "slug": "postcard-passport",
+  "brand": "Postcard Passport",
+  "house": "cinema",
+  "hero": "slider",
+  "cartStyle": "sheet",
+  "cartLabel": "Wishlist",
+  "display": "DM Serif Display",
+  "body": "Public Sans",
+  "defaultTheme": "light",
+  "light": [
+   "#F8EFE6",
+   "#1D2430",
+   "#2F6BFF"
+  ],
+  "dark": [
+   "#10141E",
+   "#F1ECE4",
+   "#6FA0FF"
+  ],
+  "hint": "Curated international escapes; postcard cream, sky blue, cinematic wide shots."
+ },
+ {
+  "i": 46,
+  "category": "travel",
+  "variant": 3,
+  "slug": "caravan-co",
+  "brand": "Caravan & Co.",
+  "house": "zine",
+  "hero": "collage",
+  "cartStyle": "ticket",
+  "cartLabel": "Ticket",
+  "display": "Special Elite",
+  "body": "Heebo",
+  "defaultTheme": "light",
+  "light": [
+   "#F4EAD8",
+   "#2B1E12",
+   "#C1442E"
+  ],
+  "dark": [
+   "#16120D",
+   "#F2E8D5",
+   "#E88A6A"
+  ],
+  "hint": "Cultural & heritage group journeys; scrapbook zine, stamp red, typewritten notes."
+ },
+ {
+  "i": 47,
+  "category": "travel",
+  "variant": 4,
+  "slug": "lighthouse-escapes",
+  "brand": "Lighthouse Escapes",
+  "house": "noir",
+  "hero": "frame",
+  "cartStyle": "panel",
+  "cartLabel": "Trip",
+  "display": "Monoton",
+  "body": "Onest",
+  "defaultTheme": "dark",
+  "light": [
+   "#F1F3F2",
+   "#0E1A2B",
+   "#1F5F8B"
+  ],
+  "dark": [
+   "#0B1320",
+   "#F0EEE6",
+   "#FFC857"
+  ],
+  "hint": "Coastal & island getaways; harbour night, lighthouse beam gold, quiet drama."
+ },
+ {
+  "i": 48,
+  "category": "automobile",
+  "variant": 1,
+  "slug": "torque-trim",
+  "brand": "Torque & Trim",
+  "house": "tech",
+  "hero": "split",
+  "cartStyle": "drawer",
+  "cartLabel": "Garage",
+  "display": "Audiowide",
+  "body": "Readex Pro",
+  "defaultTheme": "light",
+  "light": [
+   "#F2F1EE",
+   "#121417",
+   "#E85D04"
+  ],
+  "dark": [
+   "#0E1013",
+   "#ECEDEF",
+   "#FF7A2F"
+  ],
+  "hint": "Certified pre-owned showroom with 200-point inspection; trustworthy, data-rich, tool-steel."
+ },
+ {
+  "i": 49,
+  "category": "automobile",
+  "variant": 2,
+  "slug": "apex-ev",
+  "brand": "Apex EV Gallery",
+  "house": "lumen",
+  "hero": "type",
+  "cartStyle": "tray",
+  "cartLabel": "Reserve",
+  "display": "Orbitron",
+  "body": "Raleway",
+  "defaultTheme": "light",
+  "light": [
+   "#EEF6F8",
+   "#0C1A22",
+   "#00B8D9"
+  ],
+  "dark": [
+   "#081218",
+   "#EAF4F6",
+   "#5CE1FF"
+  ],
+  "hint": "Electric vehicles & home charging; clean air, cyan light, quiet futuristic lounge."
+ },
+ {
+  "i": 50,
+  "category": "automobile",
+  "variant": 3,
+  "slug": "dune-4x4",
+  "brand": "Dune 4x4 Garage",
+  "house": "brut",
+  "hero": "poster",
+  "cartStyle": "dock",
+  "cartLabel": "Garage",
+  "display": "Saira Condensed",
+  "body": "DM Sans",
+  "defaultTheme": "light",
+  "light": [
+   "#F0E6CF",
+   "#2B1E0E",
+   "#C85A17"
+  ],
+  "dark": [
+   "#17120A",
+   "#F2E7CF",
+   "#F08A2E"
+  ],
+  "hint": "Off-road 4x4 sales, mods & desert expeditions; sand, steel, rugged stencil posters."
+ },
+ {
+  "i": 51,
+  "category": "automobile",
+  "variant": 4,
+  "slug": "moto-verve",
+  "brand": "Moto Verve",
+  "house": "kinetic",
+  "hero": "ticker",
+  "cartStyle": "sheet",
+  "cartLabel": "Garage",
+  "display": "Faster One",
+  "body": "Work Sans",
+  "defaultTheme": "dark",
+  "light": [
+   "#F3F2EF",
+   "#111113",
+   "#D62828"
+  ],
+  "dark": [
+   "#0E0D0F",
+   "#F4F1EE",
+   "#F5D90A"
+  ],
+  "hint": "Superbikes & performance motorcycles; racing yellow, black leather, track-day adrenaline."
+ },
+ {
+  "i": 52,
+  "category": "events",
+  "variant": 1,
+  "slug": "dastarkhwan",
+  "brand": "Dastarkhwan Weddings",
+  "house": "deco",
+  "hero": "arch",
+  "cartStyle": "ticket",
+  "cartLabel": "Plan",
+  "display": "Playfair Display",
+  "body": "Source Sans 3",
+  "defaultTheme": "dark",
+  "light": [
+   "#F6EFE2",
+   "#2A1418",
+   "#A3243B"
+  ],
+  "dark": [
+   "#160E10",
+   "#F5E9D6",
+   "#D4A24C"
+  ],
+  "hint": "Desi shaadi, mehndi & walima planners; marigolds, gold marquee, regal symmetry."
+ },
+ {
+  "i": 53,
+  "category": "events",
+  "variant": 2,
+  "slug": "velvet-vows",
+  "brand": "Velvet Vows",
+  "house": "maison",
+  "hero": "frame",
+  "cartStyle": "panel",
+  "cartLabel": "Wishlist",
+  "display": "Parisienne",
+  "body": "Figtree",
+  "defaultTheme": "light",
+  "light": [
+   "#F8EFEA",
+   "#2B171C",
+   "#9B1C3A"
+  ],
+  "dark": [
+   "#1A0F14",
+   "#F7EAE5",
+   "#E27D96"
+  ],
+  "hint": "Intimate luxury weddings & proposals; blush ivory, wine velvet, candlelight."
+ },
+ {
+  "i": 54,
+  "category": "events",
+  "variant": 3,
+  "slug": "confetti-club",
+  "brand": "Confetti Club",
+  "house": "zine",
+  "hero": "collage",
+  "cartStyle": "drawer",
+  "cartLabel": "Bag",
+  "display": "Luckiest Guy",
+  "body": "Be Vietnam Pro",
+  "defaultTheme": "light",
+  "light": [
+   "#FFF4DA",
+   "#1E1721",
+   "#E8338F"
+  ],
+  "dark": [
+   "#171127",
+   "#FFF1DC",
+   "#FFD23F"
+  ],
+  "hint": "Birthdays, kids parties & corporate fun days; pop colours, sticker energy, balloons."
+ },
+ {
+  "i": 55,
+  "category": "events",
+  "variant": 4,
+  "slug": "stagecraft-live",
+  "brand": "Stagecraft Live",
+  "house": "cinema",
+  "hero": "immersive",
+  "cartStyle": "tray",
+  "cartLabel": "Pass",
+  "display": "Zen Dots",
+  "body": "Roboto",
+  "defaultTheme": "dark",
+  "light": [
+   "#F2F0F7",
+   "#110F1C",
+   "#6D28D9"
+  ],
+  "dark": [
+   "#0A0A12",
+   "#EFEDF7",
+   "#A855F7"
+  ],
+  "hint": "Concerts, summits & live production; stage violet, laser haze, backstage pass feel."
+ },
+ {
+  "i": 56,
+  "category": "agency",
+  "variant": 1,
+  "slug": "studio-kaam",
+  "brand": "Studio Kaam",
+  "house": "deco",
+  "hero": "poster",
+  "cartStyle": "dock",
+  "cartLabel": "Brief",
+  "display": "Outfit",
+  "body": "Chivo",
+  "defaultTheme": "light",
+  "light": [
+   "#F2EEE7",
+   "#141414",
+   "#FF5A1F"
+  ],
+  "dark": [
+   "#111111",
+   "#F2EEE7",
+   "#FF7A45"
+  ],
+  "hint": "Brand identity & design studio; bold tangerine on paper, geometric craft."
+ },
+ {
+  "i": 57,
+  "category": "agency",
+  "variant": 2,
+  "slug": "pixel-quill",
+  "brand": "Pixel Quill Studio",
+  "house": "tech",
+  "hero": "slider",
+  "cartStyle": "sheet",
+  "cartLabel": "Brief",
+  "display": "Michroma",
+  "body": "Vazirmatn",
+  "defaultTheme": "dark",
+  "light": [
+   "#F0F4F8",
+   "#0B131C",
+   "#0369A1"
+  ],
+  "dark": [
+   "#0A0F14",
+   "#E6F1F5",
+   "#38BDF8"
+  ],
+  "hint": "Web, app & product engineering studio; dark IDE, sky-blue glow, precise systems."
+ },
+ {
+  "i": 58,
+  "category": "agency",
+  "variant": 3,
+  "slug": "loud-clear",
+  "brand": "Loud & Clear Media",
+  "house": "kinetic",
+  "hero": "ticker",
+  "cartStyle": "ticket",
+  "cartLabel": "Brief",
+  "display": "Russo One",
+  "body": "Rubik",
+  "defaultTheme": "light",
+  "light": [
+   "#F5F5F0",
+   "#0F0F0F",
+   "#FFE01B"
+  ],
+  "dark": [
+   "#0C0C0C",
+   "#F5F5F0",
+   "#FFE01B"
+  ],
+  "hint": "Performance marketing & social media agency; electric yellow + black, loud typography."
+ },
+ {
+  "i": 59,
+  "category": "agency",
+  "variant": 4,
+  "slug": "north-node",
+  "brand": "North Node Consulting",
+  "house": "noir",
+  "hero": "split",
+  "cartStyle": "panel",
+  "cartLabel": "Brief",
+  "display": "Sora",
+  "body": "Hind",
+  "defaultTheme": "light",
+  "light": [
+   "#F4EFEA",
+   "#231A24",
+   "#B45309"
+  ],
+  "dark": [
+   "#141018",
+   "#F2EDF2",
+   "#E2A45C"
+  ],
+  "hint": "Business & growth strategy consulting; calm authority, aubergine ink, copper accent."
+ }
+]

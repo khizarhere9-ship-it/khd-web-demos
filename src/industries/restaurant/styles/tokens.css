@@ -1,0 +1,47 @@
+:root {
+  /* Core Brand Palette — Strictly k_H */
+  --kh-bg-canvas: #0B0B0B;
+  --kh-surface-1: #151515;
+  --kh-surface-2: #1E1E1E;
+  --kh-surface-interactive: #262626;
+  --kh-red: #D7192D;
+  --kh-red-hover: #B81425;
+  --kh-red-soft: rgba(215, 25, 45, 0.14);
+  --kh-yellow: #FFC928;
+  --kh-yellow-hover: #E5B21E;
+  --kh-yellow-soft: rgba(255, 201, 40, 0.14);
+  --kh-text-primary: #F5F1E9;
+  --kh-text-secondary: #CFC9BE;
+  --kh-text-muted: #9E978B;
+  --kh-border-subtle: rgba(245, 241, 233, 0.1);
+  --kh-border-strong: rgba(245, 241, 233, 0.22);
+
+  /* Chef Junior Required Blue Identity Badge */
+  --kh-chef-blue: #2563EB;
+  --kh-chef-blue-soft: rgba(37, 99, 235, 0.16);
+  --kh-chef-blue-border: rgba(59, 130, 246, 0.45);
+
+  /* Semantic Spacing Scale (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-pill: 9999px;
+
+  /* Tracking & Type */
+  --tracking-display: -0.02em;
+  --tracking-label: 0.14em;
+
+  /* Motion */
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+}

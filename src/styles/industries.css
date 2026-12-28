@@ -1,0 +1,257 @@
+/* ==========================================================================
+   KH Digital Showroom — Independent Industry Design Systems
+   13 independent fictional brands (restaurant excluded and isolated)
+   Light / Dark tokens are selected via [data-theme] on .ik-root.
+   ========================================================================== */
+
+.ik-root {
+  --ik-bg: #f5f2ea;
+  --ik-surface: #ffffff;
+  --ik-surface-2: #ece7dc;
+  --ik-ink: #171513;
+  --ik-muted: #625d55;
+  --ik-line: #d8d0c2;
+  --ik-accent: #9b4a3b;
+  --ik-accent-text: #8d3f31;
+  --ik-accent-ink: #fffaf5;
+  --ik-accent-2: #c99a7c;
+  --ik-band: #171513;
+  --ik-band-ink: #f6f0e7;
+  --ik-radius: 2px;
+  --ik-display: 'Bodoni Moda', Georgia, serif;
+  --ik-body: 'Manrope', system-ui, sans-serif;
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--ik-bg);
+  color: var(--ik-ink);
+  font-family: var(--ik-body);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 280ms ease, color 280ms ease;
+}
+.ik-root button, .ik-root input, .ik-root select, .ik-root textarea { font-family: inherit; }
+.ik-root ::selection { background: var(--ik-accent); color: var(--ik-accent-ink); }
+.ik-root :focus-visible { outline: 2px solid var(--ik-accent); outline-offset: 2px; }
+
+/* ---------- Per-brand palettes: LIGHT ---------- */
+.ik-root[data-brand="clothing"][data-theme="light"] {
+  --ik-bg:#F6F0E7; --ik-surface:#FCF8F2; --ik-surface-2:#ECE2D5; --ik-ink:#231A16; --ik-muted:#74645B; --ik-line:#DCCFC0;
+  --ik-accent:#9B4A3B; --ik-accent-text:#8C3D2F; --ik-accent-ink:#FFF8F2; --ik-accent-2:#C99A7C; --ik-band:#231A16; --ik-band-ink:#FBF4EB;
+  --ik-display:'Bodoni Moda', Georgia, serif; --ik-body:'Manrope', system-ui, sans-serif; --ik-radius:2px;
+}
+.ik-root[data-brand="salon"][data-theme="light"] {
+  --ik-bg:#FBF5F1; --ik-surface:#FFFFFF; --ik-surface-2:#F1E5DF; --ik-ink:#2A1A1D; --ik-muted:#7B6468; --ik-line:#E5D3CC;
+  --ik-accent:#B24A62; --ik-accent-text:#A03E55; --ik-accent-ink:#FFF7F9; --ik-accent-2:#C9A07C; --ik-band:#2A1A1D; --ik-band-ink:#FBF3EF;
+  --ik-display:'Italiana', Georgia, serif; --ik-body:'DM Sans', system-ui, sans-serif; --ik-radius:2px;
+}
+.ik-root[data-brand="jewellery"][data-theme="light"] {
+  --ik-bg:#F5F0E6; --ik-surface:#FCF9F3; --ik-surface-2:#E8E0CF; --ik-ink:#12241E; --ik-muted:#5D6F67; --ik-line:#D8CEBC;
+  --ik-accent:#9C7A3C; --ik-accent-text:#826227; --ik-accent-ink:#FFFBF3; --ik-accent-2:#1C4438; --ik-band:#0A2019; --ik-band-ink:#F5EDDD;
+  --ik-display:'Cormorant Garamond', Georgia, serif; --ik-body:'Jost', system-ui, sans-serif; --ik-radius:0px;
+}
+.ik-root[data-brand="perfume"][data-theme="light"] {
+  --ik-bg:#F3EDE7; --ik-surface:#FBF8F4; --ik-surface-2:#E9DFD5; --ik-ink:#1B1716; --ik-muted:#786D67; --ik-line:#DDD0C4;
+  --ik-accent:#7C2F3A; --ik-accent-text:#712733; --ik-accent-ink:#FFF8F2; --ik-accent-2:#B58B5B; --ik-band:#1B1615; --ik-band-ink:#F6EEE6;
+  --ik-display:'Fraunces', Georgia, serif; --ik-body:'Manrope', system-ui, sans-serif; --ik-radius:0px;
+}
+.ik-root[data-brand="gym"][data-theme="light"] {
+  --ik-bg:#F2F1EA; --ik-surface:#FCFCF7; --ik-surface-2:#E5E4DA; --ik-ink:#10120E; --ik-muted:#5C6357; --ik-line:#CFD0C5;
+  --ik-accent:#678600; --ik-accent-text:#577200; --ik-accent-ink:#FCFFEF; --ik-accent-2:#E04420; --ik-band:#11130F; --ik-band-ink:#F3F4ED;
+  --ik-display:'Anton', Impact, sans-serif; --ik-body:'Archivo', system-ui, sans-serif; --ik-radius:0px;
+}
+.ik-root[data-brand="real-estate"][data-theme="light"] {
+  --ik-bg:#F4F3EE; --ik-surface:#FFFFFF; --ik-surface-2:#E8E7DF; --ik-ink:#14231B; --ik-muted:#5E6B62; --ik-line:#D5D8CF;
+  --ik-accent:#1D6B4A; --ik-accent-text:#185B3E; --ik-accent-ink:#F7FBF8; --ik-accent-2:#C6A15B; --ik-band:#10251C; --ik-band-ink:#F1F5F0;
+  --ik-display:'Lora', Georgia, serif; --ik-body:'Public Sans', system-ui, sans-serif; --ik-radius:8px;
+}
+.ik-root[data-brand="architecture"][data-theme="light"] {
+  --ik-bg:#F0EFEA; --ik-surface:#FAF9F5; --ik-surface-2:#E4E1D9; --ik-ink:#161616; --ik-muted:#62615C; --ik-line:#D2CFC6;
+  --ik-accent:#B8451F; --ik-accent-text:#A33A17; --ik-accent-ink:#FFF9F4; --ik-accent-2:#161616; --ik-band:#161616; --ik-band-ink:#F2EFE9;
+  --ik-display:'Syne', sans-serif; --ik-body:'IBM Plex Sans', system-ui, sans-serif; --ik-radius:0px;
+}
+.ik-root[data-brand="clinic"][data-theme="light"] {
+  --ik-bg:#F3F8F6; --ik-surface:#FFFFFF; --ik-surface-2:#E4F0EC; --ik-ink:#0E2A2B; --ik-muted:#536D6D; --ik-line:#CFE0DB;
+  --ik-accent:#0B6E69; --ik-accent-text:#0A605C; --ik-accent-ink:#F4FFFC; --ik-accent-2:#F0A67A; --ik-band:#0C4340; --ik-band-ink:#ECF8F4;
+  --ik-display:'Fraunces', Georgia, serif; --ik-body:'Plus Jakarta Sans', system-ui, sans-serif; --ik-radius:20px;
+}
+.ik-root[data-brand="education"][data-theme="light"] {
+  --ik-bg:#F7F1E5; --ik-surface:#FDFBF6; --ik-surface-2:#EDE4D2; --ik-ink:#1E2430; --ik-muted:#66635B; --ik-line:#DAD0BE;
+  --ik-accent:#7E2F32; --ik-accent-text:#71272A; --ik-accent-ink:#FFF8F2; --ik-accent-2:#B38B4D; --ik-band:#182132; --ik-band-ink:#F6EFE2;
+  --ik-display:'Marcellus', Georgia, serif; --ik-body:'DM Sans', system-ui, sans-serif; --ik-radius:4px;
+}
+.ik-root[data-brand="hotel"][data-theme="light"] {
+  --ik-bg:#F7F3EA; --ik-surface:#FFFDF8; --ik-surface-2:#ECE5D6; --ik-ink:#1B3127; --ik-muted:#5E6D63; --ik-line:#D9D1C0;
+  --ik-accent:#B8643B; --ik-accent-text:#A25530; --ik-accent-ink:#FFF9F3; --ik-accent-2:#2D5D4C; --ik-band:#15352A; --ik-band-ink:#F5EEE0;
+  --ik-display:'Cormorant Garamond', Georgia, serif; --ik-body:'Jost', system-ui, sans-serif; --ik-radius:6px;
+}
+.ik-root[data-brand="travel"][data-theme="light"] {
+  --ik-bg:#F6F1E5; --ik-surface:#FFFCF5; --ik-surface-2:#ECE3D0; --ik-ink:#14332F; --ik-muted:#5F6F68; --ik-line:#D8CEB9;
+  --ik-accent:#D9582F; --ik-accent-text:#C24A24; --ik-accent-ink:#FFF9F4; --ik-accent-2:#146B5E; --ik-band:#0E3C36; --ik-band-ink:#F6EFE2;
+  --ik-display:'Fraunces', Georgia, serif; --ik-body:'DM Sans', system-ui, sans-serif; --ik-radius:14px;
+}
+.ik-root[data-brand="automobile"][data-theme="light"] {
+  --ik-bg:#F3F4F5; --ik-surface:#FFFFFF; --ik-surface-2:#E7E9EB; --ik-ink:#0D1117; --ik-muted:#5A6470; --ik-line:#D3D8DE;
+  --ik-accent:#E03822; --ik-accent-text:#C72F1A; --ik-accent-ink:#FFFFFF; --ik-accent-2:#0D1117; --ik-band:#0E1217; --ik-band-ink:#F0F2F4;
+  --ik-display:'Chakra Petch', system-ui, sans-serif; --ik-body:'Barlow', system-ui, sans-serif; --ik-radius:4px;
+}
+.ik-root[data-brand="events"][data-theme="light"] {
+  --ik-bg:#F8F1EC; --ik-surface:#FFFBF7; --ik-surface-2:#EFE2DA; --ik-ink:#321A1E; --ik-muted:#765E61; --ik-line:#DECFC8;
+  --ik-accent:#7D2233; --ik-accent-text:#6C1B2B; --ik-accent-ink:#FFF7F1; --ik-accent-2:#C89A6A; --ik-band:#2D151A; --ik-band-ink:#F8EEE4;
+  --ik-display:'Bodoni Moda', Georgia, serif; --ik-body:'Mulish', system-ui, sans-serif; --ik-radius:2px;
+}
+.ik-root[data-brand="agency"][data-theme="light"] {
+  --ik-bg:#F7F7F4; --ik-surface:#FFFFFF; --ik-surface-2:#ECEDE8; --ik-ink:#101216; --ik-muted:#5B616C; --ik-line:#D8DBD6;
+  --ik-accent:#2548F5; --ik-accent-text:#1D3DD6; --ik-accent-ink:#FFFFFF; --ik-accent-2:#FF6B3D; --ik-band:#101216; --ik-band-ink:#F4F6F8;
+  --ik-display:'Space Grotesk', system-ui, sans-serif; --ik-body:'Inter', system-ui, sans-serif; --ik-radius:10px;
+}
+
+/* ---------- Per-brand palettes: DARK ---------- */
+.ik-root[data-brand="clothing"][data-theme="dark"] {
+  --ik-bg:#15100E; --ik-surface:#1D1613; --ik-surface-2:#2A201C; --ik-ink:#F5EDE3; --ik-muted:#BBA99D; --ik-line:#382B25;
+  --ik-accent:#D8927B; --ik-accent-text:#E4A690; --ik-accent-ink:#1A100C; --ik-accent-2:#9B4A3B; --ik-band:#090706; --ik-band-ink:#FBF4EB;
+  --ik-display:'Bodoni Moda', Georgia, serif; --ik-body:'Manrope', system-ui, sans-serif; --ik-radius:2px;
+}
+.ik-root[data-brand="salon"][data-theme="dark"] {
+  --ik-bg:#171012; --ik-surface:#211619; --ik-surface-2:#2C1D21; --ik-ink:#F8ECEF; --ik-muted:#C2A8AE; --ik-line:#402A31;
+  --ik-accent:#E88CA0; --ik-accent-text:#F0A3B4; --ik-accent-ink:#200B11; --ik-accent-2:#D7B18C; --ik-band:#0C0709; --ik-band-ink:#FBF3EF;
+  --ik-display:'Italiana', Georgia, serif; --ik-body:'DM Sans', system-ui, sans-serif; --ik-radius:2px;
+}
+.ik-root[data-brand="jewellery"][data-theme="dark"] {
+  --ik-bg:#081914; --ik-surface:#0D241D; --ik-surface-2:#123128; --ik-ink:#F4ECDD; --ik-muted:#ACB8AD; --ik-line:#25443A;
+  --ik-accent:#D8B77A; --ik-accent-text:#E2C48B; --ik-accent-ink:#0B1A15; --ik-accent-2:#EAD9B8; --ik-band:#040F0C; --ik-band-ink:#F5EDDD;
+  --ik-display:'Cormorant Garamond', Georgia, serif; --ik-body:'Jost', system-ui, sans-serif; --ik-radius:0px;
+}
+.ik-root[data-brand="perfume"][data-theme="dark"] {
+  --ik-bg:#121010; --ik-surface:#1A1616; --ik-surface-2:#241D1C; --ik-ink:#F4ECE4; --ik-muted:#B6A69C; --ik-line:#382C2A;
+  --ik-accent:#E2B185; --ik-accent-text:#EBC09A; --ik-accent-ink:#1A0F0A; --ik-accent-2:#C87B86; --ik-band:#080606; --ik-band-ink:#F6EEE6;
+  --ik-display:'Fraunces', Georgia, serif; --ik-body:'Manrope', system-ui, sans-serif; --ik-radius:0px;
+}
+.ik-root[data-brand="gym"][data-theme="dark"] {
+  --ik-bg:#0C0D0B; --ik-surface:#141613; --ik-surface-2:#1D201B; --ik-ink:#F3F4ED; --ik-muted:#9CA394; --ik-line:#2A2E27;
+  --ik-accent:#D6FF3F; --ik-accent-text:#D6FF3F; --ik-accent-ink:#0C0D0B; --ik-accent-2:#FF5A36; --ik-band:#070806; --ik-band-ink:#F3F4ED;
+  --ik-display:'Anton', Impact, sans-serif; --ik-body:'Archivo', system-ui, sans-serif; --ik-radius:0px;
+}
+.ik-root[data-brand="real-estate"][data-theme="dark"] {
+  --ik-bg:#0E1A15; --ik-surface:#13241C; --ik-surface-2:#1B3126; --ik-ink:#ECF2EC; --ik-muted:#A5B8AB; --ik-line:#284335;
+  --ik-accent:#6BC79A; --ik-accent-text:#82D4AC; --ik-accent-ink:#082015; --ik-accent-2:#D6B46C; --ik-band:#070F0B; --ik-band-ink:#F1F5F0;
+  --ik-display:'Lora', Georgia, serif; --ik-body:'Public Sans', system-ui, sans-serif; --ik-radius:8px;
+}
+.ik-root[data-brand="architecture"][data-theme="dark"] {
+  --ik-bg:#101010; --ik-surface:#181817; --ik-surface-2:#22211F; --ik-ink:#EEECE6; --ik-muted:#A7A49D; --ik-line:#31302D;
+  --ik-accent:#E27344; --ik-accent-text:#E98A60; --ik-accent-ink:#1A0D08; --ik-accent-2:#EEECE6; --ik-band:#070707; --ik-band-ink:#F2EFE9;
+  --ik-display:'Syne', sans-serif; --ik-body:'IBM Plex Sans', system-ui, sans-serif; --ik-radius:0px;
+}
+.ik-root[data-brand="clinic"][data-theme="dark"] {
+  --ik-bg:#0A1B1C; --ik-surface:#0F2627; --ik-surface-2:#153334; --ik-ink:#EAF5F1; --ik-muted:#9EB9B5; --ik-line:#214546;
+  --ik-accent:#62D1C4; --ik-accent-text:#7CDCD0; --ik-accent-ink:#05201F; --ik-accent-2:#F5B18C; --ik-band:#061313; --ik-band-ink:#ECF8F4;
+  --ik-display:'Fraunces', Georgia, serif; --ik-body:'Plus Jakarta Sans', system-ui, sans-serif; --ik-radius:20px;
+}
+.ik-root[data-brand="education"][data-theme="dark"] {
+  --ik-bg:#121720; --ik-surface:#19212D; --ik-surface-2:#212B3A; --ik-ink:#F3ECDF; --ik-muted:#AEB3BB; --ik-line:#303B4C;
+  --ik-accent:#E0A47A; --ik-accent-text:#E8B591; --ik-accent-ink:#1E1310; --ik-accent-2:#D2B272; --ik-band:#0A0E15; --ik-band-ink:#F6EFE2;
+  --ik-display:'Marcellus', Georgia, serif; --ik-body:'DM Sans', system-ui, sans-serif; --ik-radius:4px;
+}
+.ik-root[data-brand="hotel"][data-theme="dark"] {
+  --ik-bg:#0D1B16; --ik-surface:#12261F; --ik-surface-2:#193329; --ik-ink:#F2EBDD; --ik-muted:#ACB8AE; --ik-line:#2A473B;
+  --ik-accent:#E29466; --ik-accent-text:#ECA77F; --ik-accent-ink:#1E110A; --ik-accent-2:#88BFA7; --ik-band:#07110D; --ik-band-ink:#F5EEE0;
+  --ik-display:'Cormorant Garamond', Georgia, serif; --ik-body:'Jost', system-ui, sans-serif; --ik-radius:6px;
+}
+.ik-root[data-brand="travel"][data-theme="dark"] {
+  --ik-bg:#0B1E1B; --ik-surface:#102824; --ik-surface-2:#173530; --ik-ink:#F3ECDF; --ik-muted:#A7B8B0; --ik-line:#26453F;
+  --ik-accent:#F0845B; --ik-accent-text:#F59A76; --ik-accent-ink:#1B0D07; --ik-accent-2:#6AB8A4; --ik-band:#061412; --ik-band-ink:#F6EFE2;
+  --ik-display:'Fraunces', Georgia, serif; --ik-body:'DM Sans', system-ui, sans-serif; --ik-radius:14px;
+}
+.ik-root[data-brand="automobile"][data-theme="dark"] {
+  --ik-bg:#0B0D10; --ik-surface:#12161B; --ik-surface-2:#1A2027; --ik-ink:#EEF1F4; --ik-muted:#98A3AE; --ik-line:#28313B;
+  --ik-accent:#FF5A3C; --ik-accent-text:#FF765C; --ik-accent-ink:#130905; --ik-accent-2:#EEF1F4; --ik-band:#050709; --ik-band-ink:#F0F2F4;
+  --ik-display:'Chakra Petch', system-ui, sans-serif; --ik-body:'Barlow', system-ui, sans-serif; --ik-radius:4px;
+}
+.ik-root[data-brand="events"][data-theme="dark"] {
+  --ik-bg:#1A0D10; --ik-surface:#241216; --ik-surface-2:#30191E; --ik-ink:#F6E9DF; --ik-muted:#C1A8A7; --ik-line:#472A30;
+  --ik-accent:#E7A08B; --ik-accent-text:#EFB4A2; --ik-accent-ink:#220C0D; --ik-accent-2:#D9B28A; --ik-band:#11080A; --ik-band-ink:#F8EEE4;
+  --ik-display:'Bodoni Moda', Georgia, serif; --ik-body:'Mulish', system-ui, sans-serif; --ik-radius:2px;
+}
+.ik-root[data-brand="agency"][data-theme="dark"] {
+  --ik-bg:#0D0F13; --ik-surface:#14171D; --ik-surface-2:#1C2028; --ik-ink:#F2F4F6; --ik-muted:#9AA1AB; --ik-line:#2A303A;
+  --ik-accent:#6F8BFF; --ik-accent-text:#8FA5FF; --ik-accent-ink:#080D24; --ik-accent-2:#FF8A63; --ik-band:#07090B; --ik-band-ink:#F4F6F8;
+  --ik-display:'Space Grotesk', system-ui, sans-serif; --ik-body:'Inter', system-ui, sans-serif; --ik-radius:10px;
+}
+
+/* ---------- Typography & primitives ---------- */
+.ik-display { font-family: var(--ik-display); font-weight: 600; line-height: 1.04; letter-spacing: -0.02em; }
+.ik-root[data-brand="gym"] .ik-display { font-weight: 400; line-height: 0.95; letter-spacing: 0.005em; text-transform: uppercase; }
+.ik-root[data-brand="architecture"] .ik-display { font-weight: 700; letter-spacing: -0.035em; }
+.ik-root[data-brand="clinic"] .ik-display { font-weight: 600; letter-spacing: -0.025em; }
+.ik-root[data-brand="education"] .ik-display, .ik-root[data-brand="hotel"] .ik-display { font-weight: 500; }
+.ik-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ik-accent-text, var(--ik-accent)); }
+.ik-muted { color: var(--ik-muted); }
+.ik-accent-text { color: var(--ik-accent-text, var(--ik-accent)); }
+.ik-wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: 20px; }
+@media (min-width: 640px) { .ik-wrap { padding-inline: 32px; } }
+.ik-section { padding-block: 64px; }
+@media (min-width: 768px) { .ik-section { padding-block: 96px; } }
+.ik-card { background-color: var(--ik-surface); border: 1px solid var(--ik-line); border-radius: var(--ik-radius); }
+.ik-surface { background-color: var(--ik-surface); }
+.ik-surface-2 { background-color: var(--ik-surface-2); }
+.ik-line { border-color: var(--ik-line); }
+.ik-band { background-color: var(--ik-band); color: var(--ik-band-ink); }
+.ik-input { width: 100%; min-height: 46px; border: 1px solid var(--ik-line); background-color: var(--ik-surface); color: var(--ik-ink); padding: 10px 14px; font-size: 14px; border-radius: max(2px, calc(var(--ik-radius) - 4px)); }
+.ik-input::placeholder { color: var(--ik-muted); opacity: .75; }
+.ik-input:focus { outline: 2px solid var(--ik-accent); outline-offset: 1px; }
+.ik-label { display: block; margin-bottom: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ik-muted); }
+
+.ik-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 22px; border: 1px solid transparent; border-radius: max(2px, calc(var(--ik-radius) - 2px)); background-color: var(--ik-accent); color: var(--ik-accent-ink); font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.2; cursor: pointer; transition: transform 180ms ease, opacity 180ms ease, border-color 180ms ease, background-color 180ms ease, color 180ms ease; }
+.ik-btn:hover { opacity: .9; transform: translateY(-1px); }
+.ik-btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+.ik-btn-outline { background-color: transparent; color: var(--ik-ink); border-color: var(--ik-line); }
+.ik-btn-outline:hover { border-color: var(--ik-accent); color: var(--ik-accent-text, var(--ik-accent)); opacity: 1; }
+.ik-btn-ink { background-color: var(--ik-ink); color: var(--ik-bg); }
+.ik-btn-paper { background-color: #fffdf8; color: #151310; }
+.ik-btn-sm { min-height: 38px; padding: 0 14px; font-size: 11px; letter-spacing: 0.1em; }
+.ik-btn-lg { min-height: 54px; padding: 0 28px; font-size: 13px; }
+.ik-icon-btn { display: inline-flex; align-items: center; justify-content: center; height: 42px; width: 42px; border: 1px solid var(--ik-line); border-radius: max(2px, calc(var(--ik-radius) - 2px)); color: var(--ik-ink); background: transparent; transition: border-color 180ms ease, color 180ms ease; }
+.ik-icon-btn:hover { border-color: var(--ik-accent); color: var(--ik-accent-text, var(--ik-accent)); }
+
+.ik-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 4px 13px; border: 1px solid var(--ik-line); border-radius: 999px; background-color: transparent; color: var(--ik-ink); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: all 160ms ease; white-space: nowrap; }
+.ik-chip:hover { border-color: var(--ik-accent); }
+.ik-chip-active { background-color: var(--ik-ink); border-color: var(--ik-ink); color: var(--ik-bg); }
+.ik-chip-active:hover { border-color: var(--ik-ink); }
+.ik-tag { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; background-color: var(--ik-surface-2); color: var(--ik-ink); font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.ik-tag-accent { background-color: var(--ik-accent); color: var(--ik-accent-ink); }
+
+.ik-header { position: sticky; top: 0; z-index: 30; border-bottom: 1px solid var(--ik-line); background-color: color-mix(in srgb, var(--ik-bg) 92%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.ik-announce { background-color: var(--ik-band); color: var(--ik-band-ink); font-size: 10.5px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; text-align: center; padding: 8px 16px; }
+.ik-nav-link { position: relative; font-size: 11.5px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ik-muted); transition: color 160ms ease; padding-block: 6px; }
+.ik-nav-link:hover, .ik-nav-link.active { color: var(--ik-ink); }
+.ik-nav-link.active::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background-color: var(--ik-accent); }
+.ik-footer { background-color: var(--ik-band); color: var(--ik-band-ink); }
+.ik-footer a { transition: opacity 160ms ease; }
+.ik-footer a:hover { opacity: .72; }
+
+.ik-img-cover { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ik-zoom { overflow: hidden; }
+.ik-zoom img { transition: transform 700ms cubic-bezier(.2,.7,.2,1); }
+.ik-zoom:hover img { transform: scale(1.045); }
+.ik-link { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ik-ink); border-bottom: 1px solid var(--ik-line); padding-bottom: 3px; transition: color 160ms ease, border-color 160ms ease; }
+.ik-link:hover { color: var(--ik-accent-text, var(--ik-accent)); border-color: var(--ik-accent); }
+.ik-divider { border: 0; border-top: 1px solid var(--ik-line); }
+.ik-faq summary { cursor: pointer; list-style: none; }
+.ik-faq summary::-webkit-details-marker { display: none; }
+.ik-faq[open] .ik-faq-plus { transform: rotate(45deg); }
+.ik-faq-plus { transition: transform 200ms ease; }
+
+/* ---------- Motion ---------- */
+@keyframes ikRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes ikMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes ikPulse { 0%,100% { opacity: 1; } 50% { opacity: .45; } }
+.ik-rise { animation: ikRise 700ms cubic-bezier(.2,.7,.2,1) both; }
+.ik-rise-1 { animation-delay: 90ms; }
+.ik-rise-2 { animation-delay: 180ms; }
+.ik-marquee { overflow: hidden; white-space: nowrap; }
+.ik-marquee-track { display: inline-flex; width: max-content; animation: ikMarquee 36s linear infinite; }
+.ik-marquee:hover .ik-marquee-track { animation-play-state: paused; }
+.ik-pulse { animation: ikPulse 2.4s ease-in-out infinite; }
+.ik-grid-lines { background-image: linear-gradient(var(--ik-line) 1px, transparent 1px), linear-gradient(90deg, var(--ik-line) 1px, transparent 1px); background-size: 64px 64px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-root *, .ik-root *::before, .ik-root *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

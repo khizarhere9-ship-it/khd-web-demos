@@ -1,0 +1,44 @@
+/* ==========================================================================
+   KH DIGITAL — CONCEPT SITE FOOTER (every site credits Khizar Hayat · KH Digital)
+   ========================================================================== */
+.ks-ft { position: relative; overflow: hidden; background: var(--ks-band); color: var(--ks-band-ink); padding-top: clamp(54px, 6.4vw, 92px); padding-bottom: 26px; }
+.ks-ft-top { display: grid; grid-template-columns: 1.02fr 1.38fr; gap: clamp(30px, 5vw, 76px); align-items: start; }
+.ks-ft-lockup { display: flex; align-items: center; gap: 13px; }
+.ks-ft .ks-mark { border-color: var(--ks-band-ink); background: var(--ks-pop); color: var(--ks-band); }
+.ks-ft-name { display: block; font-family: var(--ks-display); font-weight: var(--ks-display-weight); letter-spacing: var(--ks-display-track); text-transform: var(--ks-display-case); font-size: clamp(1.45rem, 2.2vw, 2rem); line-height: 1.05; }
+.ks-ft-cat { display: block; margin-top: 5px; font-size: 9.5px; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ks-pop); }
+.ks-ft-blurb { margin-top: 20px; max-width: 46ch; font-size: 14.5px; line-height: 1.7; color: var(--ks-band-muted, rgba(255, 255, 255, 0.7)); }
+.ks-ft-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.ks-ft-cta .ks-btn { box-shadow: none !important; transform: none !important; clip-path: none !important; font-style: normal !important; }
+.ks-ft-cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: clamp(18px, 2.6vw, 36px); }
+.ks-ft-cols h4 { margin-bottom: 18px; font-family: var(--ks-body); font-size: 10.5px; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ks-pop); }
+.ks-ft-cols li { margin-bottom: 11px; font-size: 13.5px; line-height: 1.45; color: var(--ks-band-muted, rgba(255, 255, 255, 0.7)); }
+.ks-ft-cols li a, .ks-ft-cols li button { text-align: left; color: inherit; cursor: pointer; transition: color 0.3s ease, opacity 0.3s ease; }
+.ks-ft-cols li a:hover, .ks-ft-cols li button:hover { color: var(--ks-band-ink); }
+.ks-ft-cols li svg { width: 13px; height: 13px; vertical-align: -2px; margin-right: 5px; color: var(--ks-pop); }
+.ks-ft-word { margin-top: clamp(34px, 4.6vw, 60px); width: 100%; overflow: visible; text-align: center; user-select: none; }
+.ks-ft-word-text { display: inline-block; font-family: var(--ks-display); font-weight: var(--ks-display-weight); text-transform: var(--ks-display-case); letter-spacing: var(--ks-display-track); font-size: clamp(2.4rem, 10vw, 10.5rem); line-height: 0.94; padding-bottom: 0.08em; white-space: nowrap; color: transparent; -webkit-text-stroke: 1px var(--ks-band-ink); opacity: 0.5; }
+.ks-ft-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 26px; margin-top: clamp(28px, 4vw, 46px); padding-top: 22px; border-top: 1px solid var(--ks-band-line, rgba(255, 255, 255, 0.2)); font-size: 12px; color: var(--ks-band-muted, rgba(255, 255, 255, 0.7)); }
+.ks-ft-credit { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; letter-spacing: 0.03em; color: var(--ks-band-ink); }
+.ks-ft-credit b { color: var(--ks-pop); font-weight: 800; }
+.ks-ft-kh { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 999px; background: var(--ks-pop); color: var(--ks-band); font-size: 8.5px; font-weight: 900; letter-spacing: 0.02em; flex: none; }
+.ks-ft-back { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; letter-spacing: 0.04em; color: var(--ks-band-ink); transition: color 0.3s ease, gap 0.3s ease; }
+.ks-ft-back:hover { color: var(--ks-pop); gap: 10px; }
+.ks-ft-back svg { width: 13px; height: 13px; }
+.ks-ft :focus-visible { outline-color: var(--ks-pop); }
+
+@media (max-width: 960px) {
+  .ks-ft-top { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  .ks-ft-brand { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .ks-ft-lockup { justify-content: center; }
+  .ks-ft-blurb { margin-inline: auto; }
+  .ks-ft-cta { justify-content: center; width: 100%; }
+  .ks-ft-cta .ks-btn { flex: 1 1 auto; }
+  .ks-ft-cols { grid-template-columns: 1fr 1fr; row-gap: 26px; text-align: center; }
+  .ks-ft-cols > div:last-child { grid-column: 1 / -1; }
+  .ks-ft-cols li a, .ks-ft-cols li button { text-align: center; }
+  .ks-ft-bottom { flex-direction: column; align-items: center; text-align: center; }
+  .ks-ft-credit { justify-content: center; }
+}

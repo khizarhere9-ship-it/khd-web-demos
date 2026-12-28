@@ -1,0 +1,259 @@
+/* ==========================================================================
+   KH DIGITAL — UNIQUE PER-SITE LUXURY MOTION SIGNATURES
+   20 distinct profiles: seamless auto-slide reels + unique reveal/ambient choreography.
+   Each luxury site receives its own [data-motion="..."] key.
+   ========================================================================== */
+
+/* ── Auto-Slide Featured Collection Reel ───────────────────────────────── */
+.ks-autoreel {
+  overflow: hidden;
+  width: 100%;
+  padding-block: 10px 22px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
+}
+.ks-autoreel-track {
+  display: flex;
+  width: max-content;
+  animation: ks-marquee var(--ks-reel-dur, 32s) linear infinite;
+  will-change: transform;
+}
+.ks-autoreel-track.is-rev {
+  animation-name: ks-marquee-rev;
+}
+.ks-autoreel-set {
+  display: flex;
+  flex: none;
+  gap: clamp(14px, 2vw, 26px);
+  padding-right: clamp(14px, 2vw, 26px);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ks-autoreel:hover .ks-autoreel-track {
+    animation-play-state: paused;
+  }
+}
+.ks-autoreel-track.is-paused {
+  animation-play-state: paused;
+}
+.ks-autoreel-set > .ks-item {
+  flex: 0 0 clamp(232px, 26vw, 330px);
+}
+.ks-autoreel-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+}
+.ks-autoreel-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ks-muted);
+}
+.ks-autoreel-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--ks-accent);
+  animation: ks-pulse 2s ease-in-out infinite;
+}
+.ks-autoreel-dot.is-paused {
+  animation: none;
+  opacity: 0.45;
+}
+.ks-autoreel-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--ks-line);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ks-ink);
+  transition: border-color 0.25s, color 0.25s;
+}
+.ks-autoreel-toggle:hover {
+  border-color: var(--ks-accent);
+  color: var(--ks-accent);
+}
+
+/* ── 20 Unique Reveal & Ambient Choreography Signatures ───────────────── */
+/* 01 · Velvet Curtain Wipe */
+[data-motion='veil-curtain'].ks-anim [data-reveal] {
+  transform: translateY(18px);
+  clip-path: inset(0 0 100% 0);
+  transition-duration: 1.15s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+[data-motion='veil-curtain'].ks-anim [data-reveal].is-in,
+[data-motion='veil-curtain'].ks-anim [data-reveal][data-in='true'] {
+  clip-path: inset(0 0 0 0);
+  transform: none;
+}
+
+/* 02 · Cinema Focus Pull (blur → sharp) */
+[data-motion='cinema-blur'].ks-anim [data-reveal] {
+  transform: scale(0.97) translateY(20px);
+  filter: blur(10px);
+  transition-duration: 1.1s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-motion='cinema-blur'].ks-anim [data-reveal].is-in,
+[data-motion='cinema-blur'].ks-anim [data-reveal][data-in='true'] {
+  transform: none;
+  filter: blur(0);
+}
+
+/* 03 · Iris Aperture Reveal */
+[data-motion='iris-bloom'].ks-anim [data-reveal] {
+  transform: scale(0.92);
+  clip-path: circle(0% at 50% 50%);
+  transition-duration: 1.2s;
+  transition-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+[data-motion='iris-bloom'].ks-anim [data-reveal].is-in,
+[data-motion='iris-bloom'].ks-anim [data-reveal][data-in='true'] {
+  transform: none;
+  clip-path: circle(150% at 50% 50%);
+}
+
+/* 04 · Gilded Sheen Sweep (Art Deco subtle shimmer on images) */
+@keyframes ks-sheen {
+  0% { transform: translateX(-120%) skewX(-18deg); }
+  100% { transform: translateX(220%) skewX(-18deg); }
+}
+[data-motion='deco-shimmer'] .ks-item-media::after,
+[data-motion='deco-shimmer'] .ks-story-media .ks-img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 244, 214, 0.28), transparent);
+  transform: translateX(-120%) skewX(-18deg);
+  pointer-events: none;
+  animation: ks-sheen 6.5s ease-in-out infinite;
+}
+
+/* 05 · Slow Ken Burns Pan on gallery & hero photography */
+@keyframes ks-pan-slow {
+  0% { transform: scale(1.02) translate(0%, 0%); }
+  50% { transform: scale(1.1) translate(-1.5%, -1%); }
+  100% { transform: scale(1.02) translate(0%, 0%); }
+}
+[data-motion='film-pan-r'] .ks-hero .ks-img > img,
+[data-motion='film-pan-r'] .ks-gal-item img {
+  animation: ks-pan-slow 18s ease-in-out infinite;
+}
+
+/* 06 · Atelier Floating Editorial Drift */
+@keyframes ks-drift-y {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-9px); }
+}
+[data-motion='atelier-float'] .ks-story-media {
+  animation: ks-drift-y 7.5s ease-in-out infinite;
+}
+[data-motion='atelier-float'] .ks-item:nth-child(even) {
+  animation: ks-drift-y 9s ease-in-out infinite reverse;
+}
+
+/* 07 · Velvet Tilted Settle */
+[data-motion='velvet-tilt'].ks-anim [data-reveal] {
+  transform: translateY(34px) rotate(-1.6deg);
+  transition-duration: 1s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-motion='velvet-tilt'].ks-anim [data-reveal].is-in,
+[data-motion='velvet-tilt'].ks-anim [data-reveal][data-in='true'] {
+  transform: none;
+}
+
+/* 08 · Soft Pendulum Sway on hero & feature badges */
+@keyframes ks-pendulum {
+  0%, 100% { transform: rotate(-1.2deg); }
+  50% { transform: rotate(1.2deg); }
+}
+[data-motion='pendulum-soft'] .ks-hero-badge,
+[data-motion='pendulum-soft'] .ks-story-badge {
+  animation: ks-pendulum 6s ease-in-out infinite;
+}
+
+/* 09 · Prism Depth Scale */
+[data-motion='prism-scale'].ks-anim [data-reveal] {
+  transform: perspective(900px) translateY(32px) scale(0.92) rotateX(8deg);
+  transition-duration: 1.05s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+[data-motion='prism-scale'].ks-anim [data-reveal].is-in,
+[data-motion='prism-scale'].ks-anim [data-reveal][data-in='true'] {
+  transform: none;
+}
+
+/* 10 · Diagonal Ink Wipe */
+[data-motion='ink-wipe'].ks-anim [data-reveal] {
+  transform: translateX(-28px);
+  clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  transition-duration: 1.1s;
+  transition-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+[data-motion='ink-wipe'].ks-anim [data-reveal].is-in,
+[data-motion='ink-wipe'].ks-anim [data-reveal][data-in='true'] {
+  transform: none;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* 11 · Warm Soft Focus */
+[data-motion='soft-focus'].ks-anim [data-reveal] {
+  transform: translateY(24px);
+  filter: blur(6px) saturate(0.8);
+  transition-duration: 1.25s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-motion='soft-focus'].ks-anim [data-reveal].is-in,
+[data-motion='soft-focus'].ks-anim [data-reveal][data-in='true'] {
+  transform: none;
+  filter: blur(0) saturate(1);
+}
+
+/* 12 · Auto-slide reel entrance variations (each reel feels slightly different) */
+[data-motion='auto-reel-l'].ks-anim [data-reveal] { transform: translateX(36px); }
+[data-motion='auto-reel-r'].ks-anim [data-reveal] { transform: translateX(-36px); }
+[data-motion='auto-reel-slow'].ks-anim [data-reveal] { transform: translateY(26px) scale(0.96); filter: blur(4px); }
+[data-motion='auto-reel-slow'].ks-anim [data-reveal].is-in,
+[data-motion='auto-reel-slow'].ks-anim [data-reveal][data-in='true'] { filter: blur(0); }
+[data-motion='auto-reel-step'].ks-anim [data-reveal] { transform: translateY(30px) rotate(1deg); }
+[data-motion='silk-glide-l'].ks-anim [data-reveal] { clip-path: inset(0 100% 0 0); transform: none; }
+[data-motion='silk-glide-l'].ks-anim [data-reveal].is-in,
+[data-motion='silk-glide-l'].ks-anim [data-reveal][data-in='true'] { clip-path: inset(0 0 0 0); }
+[data-motion='auto-reel-brisk'].ks-anim [data-reveal] { transform: scale(0.94); }
+[data-motion='horizon-sweep'].ks-anim [data-reveal] { transform: translateX(48px); }
+[data-motion='ribbon-drift'].ks-anim [data-reveal] { transform: translateY(20px) skewY(1.2deg); }
+[data-motion='mirror-reveal'].ks-anim [data-reveal] { clip-path: inset(0 50% 0 50%); transform: none; }
+[data-motion='mirror-reveal'].ks-anim [data-reveal].is-in,
+[data-motion='mirror-reveal'].ks-anim [data-reveal][data-in='true'] { clip-path: inset(0 0 0 0); }
+
+/* Reduced motion safety */
+@media (prefers-reduced-motion: reduce) {
+  .ks-autoreel-track { animation: none !important; }
+  .ks-autoreel { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .ks-autoreel-set[aria-hidden='true'] { display: none; }
+  [data-motion] .ks-item-media::after,
+  [data-motion] .ks-story-media .ks-img::after,
+  [data-motion] .ks-hero .ks-img > img,
+  [data-motion] .ks-gal-item img,
+  [data-motion] .ks-story-media,
+  [data-motion] .ks-item,
+  [data-motion] .ks-hero-badge,
+  [data-motion] .ks-story-badge {
+    animation: none !important;
+  }
+}

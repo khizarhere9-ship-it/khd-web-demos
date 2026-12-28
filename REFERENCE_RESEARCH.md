@@ -1,0 +1,24 @@
+# REFERENCE_RESEARCH.md — KH DIGITAL SHOWROOM
+
+Research conducted via publicly indexed pages and live search summaries for the 15 real reference websites. Full headless-browser click-through of every external third-party site was not performed inside this session; inaccessible/uninspected interactive states are noted honestly below. **Copyright note:** References are used strictly for industry structure and workflow inspiration — zero code, logos, images, or exact copy are reused.
+
+| # | Industry | Reference URL | Key Patterns Observed | Applied to Our Brand |
+| --- | --- | --- | --- | --- |
+| 01 | Salon | `https://sanasarahssalon.com/` | Bridal/party makeup tiers, hair/skin treatments, founder story, multi-branch hours, appointment page, FAQ. | **MAISON ÉCLAT** (`/salon`): services catalog, bridal packages, team profiles, 3-step booking demo. |
+| 02 | Clothing | `https://www.farashaonline.pk/` | Announcement bar, seasonal campaign banners, unstitched/luxury pret categories, new arrivals, best sellers, reviews, newsletter. | **ATELIER NOIR** (`/clothing`): announcement bar, editorial hero, shoppable lookbook, 24 products, variant cart. |
+| 03 | Jewellery | `https://zeesy.pk/` | Bridal edit, just arrived, bestsellers, earrings/necklaces/bangles/rings/watches, occasion-based discovery, quick view & wishlist. | **AURELLE FINE JEWELS** (`/jewellery`): quiet-luxury catalog (20 pieces), photo zoom lens, wishlist, bespoke inquiry. |
+| 04 | Barber / Grooming | `https://www.thebarbersalonbyyounus.com/` | Haircuts, beard sculpting, HydraFacial/keratin treatments, groom packages, booking CTA, hours. | Integrated into **MAISON ÉCLAT** barber/grooming tier and Gentleman Grooming Edit package. |
+| 05 | Perfume | `https://www.junaidjamshed.com/collections/fragrances` | Men's/women's perfumes, attars, gift sets, bestseller grids, wishlist, add-to-bag. | **VELORA PARFUMS** (`/perfume`): 16 scents, 4 gift sets, Top/Heart/Base note explorer, volume cart. |
+| 06 | Gym | `https://trifit.com.pk/` | Studio identity, class schedules, branch locations, cafe/nutrition tie-in, membership joining flow. | **IRON DISTRICT FITNESS** (`/gym`): Monthly/Quarterly/Annual plans + 12-item supplement & gear store (`cart:gym`) + timetable + nutrition. |
+| 07 | Real Estate | `https://www.zameen.com/Homes/Karachi-2-1.html` | Search-first buy/rent switching, sq. yd./marla/kanal units, Karachi/Lahore/Islamabad localities, utility/amenity emphasis, filters. | **NORTHSTONE PROPERTIES** (`/real-estate`): 18 Pakistani listings, URL filters, 3-property compare tool. |
+| 08 | Architecture | `https://www.upwork.com/services/architecture-interior-design` | Service taxonomy (2D drawings, floor plans, 3D rendering, interior design) and portfolio discovery. | **FORME STUDIO** (`/architecture`): 10 concept projects, vertical index with live preview, 5 services. |
+| 09 | Clinic | `https://care.org.pk/` | Specialty departments (General Medicine, Pediatrics, Dermatology, Gynecology, Cardiology), doctor profiles, hours, WhatsApp. | **NOVA CARE CLINIC** (`/clinic`): 6 departments, 10 fictional doctors, doctor finder, non-sensitive appointment form. |
+| 10 | Education | `https://www.kas.edu.pk/` | Admissions timelines, Pre-K–12 divisions, athletics/facilities, news & events, parent/student resources. | **WESTBRIDGE ACADEMY** (`/education`): 6 programs, 8 faculty, 4-step admission tracker, news & campus. |
+| 11 | Hotel | `https://www.booking.com/city/pk/karachi.html` | Check-in/check-out date selection, guest count, room options, amenities, rating presentation. | **THE AURELIA RESORT** (`/hotel`): 6 suites, 5 experiences, date-range picker (validates check-out > check-in). |
+| 12 | Travel | `https://www.travelstourism.com/` | Domestic/northern Pakistan & international tours, trekking/adventure, hotels, visa/ticketing inquiry. | **HORIZON TRAILS** (`/travel`): 10 destinations, 8 packages, expandable day-wise itineraries. |
+| 13 | Automobile | `https://merchantsautomobile.com/` | Buy/sell inventory, make/model/year/fuel filters, budget matcher, dealership details. | **VANTAGE MOTORS** (`/automobile`): 18 fictional vehicles, comparison tool, illustrative instalment estimator. |
+| 14 | Events | `https://www.theweddingandevent.com/` | Vendor categories (halls, catering, decor, beauty, cakes), venue discovery, inquiry flow. | **EVERAFTER EVENTS** (`/events`): 8 sample events, 4 venues, 3 packages, guest-count budget estimator. |
+| 15 | Digital Agency | `https://clutch.co/pk/agencies/digital-marketing` | Service portfolios, case studies, pricing tiers, shortlisting, quote request brief. | **NEXORA DIGITAL** (`/agency`): 8 services, 6 case studies, 3-step project brief builder. |
+
+### Limitations
+- External sites were analyzed via indexed public summaries rather than interactive authenticated sessions; proprietary imagery and exact layouts were intentionally not copied.
