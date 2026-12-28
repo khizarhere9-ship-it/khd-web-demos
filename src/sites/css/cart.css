@@ -3,6 +3,9 @@
    drawer · tray · dock · sheet · ticket · panel
    ========================================================================== */
 .ks-cart-scrim { position: fixed; inset: 0; z-index: 125; background: rgba(6, 6, 6, 0.56); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); opacity: 0; visibility: hidden; transition: opacity 0.4s ease, visibility 0.4s; }
+@media (hover: none), (pointer: coarse) {
+  .ks-cart-scrim { background: rgba(6, 6, 6, 0.62); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
 .ks-cart-scrim.is-open { opacity: 1; visibility: visible; }
 .ks-cart-scrim.is-soft { background: rgba(6, 6, 6, 0.2); -webkit-backdrop-filter: none; backdrop-filter: none; }
 

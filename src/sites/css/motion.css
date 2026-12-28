@@ -46,31 +46,21 @@
 .ks-autoreel:active {
   cursor: grabbing;
 }
-.ks-autoreel-track {
-  display: grid;
+.ks-autoreel-stage {
+  position: relative;
   width: 100%;
-  overflow: visible;
+  min-height: 320px;
 }
-.ks-autoreel-set {
-  grid-area: 1 / 1;
-  display: flex;
-  flex-wrap: nowrap;
-  width: max-content;
-  gap: clamp(14px, 2vw, 26px);
-  padding-right: clamp(14px, 2vw, 26px);
-  will-change: transform;
+.ks-autoreel-slot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--ks-reel-w, clamp(238px, 68vw, 330px));
 }
-.ks-autoreel-set > .ks-item {
-  flex: 0 0 clamp(238px, 68vw, 330px);
+.ks-autoreel-slot > .ks-item {
+  width: 100%;
   opacity: 1 !important;
   visibility: visible !important;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-}
-@media (min-width: 641px) {
-  .ks-autoreel-set > .ks-item {
-    flex: 0 0 clamp(250px, 26vw, 330px);
-  }
 }
 .ks-autoreel-controls {
   display: flex;
@@ -297,7 +287,9 @@
 /* Reduced motion safety */
 @media (prefers-reduced-motion: reduce) {
   .ks-autoreel { overflow-x: auto; }
-  .ks-autoreel-set[aria-hidden='true'] { display: none; }
+  .ks-autoreel-stage { display: flex; gap: 16px; height: auto !important; min-height: 0; }
+  .ks-autoreel-slot { position: static; flex: 0 0 clamp(238px, 68vw, 330px); transform: none !important; }
+  .ks-autoreel-slot[aria-hidden='true'] { display: none; }
   [data-motion] .ks-item-media::after,
   [data-motion] .ks-story-media .ks-img::after,
   [data-motion] .ks-hero .ks-img > img,

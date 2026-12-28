@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { prefersReducedMotion } from './hooks';
 
 interface AutoReelProps {
@@ -9,40 +9,52 @@ interface AutoReelProps {
 }
 
 /**
- * Bulletproof infinite auto-sliding reel using pure per-set `translate3d`.
+ * iPhone-proof infinite auto-sliding conveyor belt.
  *
- * Why NOT `scrollLeft` or CSS `@keyframes` + `mask-image`?
- * - CSS `@keyframes` + `mask-image` causes iOS Safari to drop GPU layers after
- *   tapping "+ Add" / opening the cart modal, leaving cards invisible.
- * - `overflow-x: auto` + `scrollLeft` suffers from iOS sub-pixel rounding and
- *   delayed scroll events that stall auto-sliding and rubber-band past edges.
- * - Translating ONE giant 3×-wide track can exceed mobile Safari's GPU tile
- *   limits on 3× DPR screens. Translating 3 stacked sets independently keeps
- *   every GPU layer small and crisp.
- *
- * How this works:
- * - Renders 3 identical sets stacked via CSS Grid inside `overflow: hidden`.
- * - If a single copy of `children` is narrower than the viewport (e.g. 3 items
- *   on a wide desktop), each set automatically repeats `children` so one set
- *   width `w >= vp` — guaranteeing zero blank gaps at any screen width.
- * - A single float `offsetRef` stays strictly inside `(-w, 0]`, driving:
- *     set 0 -> x - w,  set 1 -> x,  set 2 -> x + w
- *   for a seamless infinite loop in BOTH directions (auto-slide & swipe/drag).
- * - Tapping/touching any card pauses auto-sliding so you can drag left/right
- *   freely (with momentum) and tap "+ Add".
- * - Scrolling vertically automatically resumes auto-sliding (unless paused
- *   explicitly with the Pause button).
+ * Positions EACH individual card inside a single clean `overflow: hidden`
+ * viewport using plain 2D `translateX(...)`:
+ * - Zero giant 3×-wide GPU layers (on mobile, 5 cards = only 5 DOM cards total!)
+ * - Zero `will-change` / `backface-visibility` / `mask-image` / `grid-area` traps
+ *   that trigger blank-layer eviction on iOS WebKit (Safari & iOS Chrome).
+ * - Zero `scrollLeft` / `overflow-x: auto` stalling or rubber-banding.
+ * - True infinite wrap in BOTH directions (auto-slide & manual swipe/drag).
+ * - Tap any card to pause, swipe left/right with momentum, tap "+ Add",
+ *   and scroll the page vertically to auto-resume sliding.
  */
+function calcMetrics(vp: number) {
+  const vw = typeof window !== 'undefined' ? window.innerWidth : vp;
+  const isDesktop = vw >= 641;
+  const cardW = isDesktop
+    ? Math.round(Math.min(330, Math.max(250, vw * 0.26)))
+    : Math.round(Math.min(330, Math.max(238, vw * 0.68)));
+  const gap = Math.round(Math.min(26, Math.max(14, vw * 0.02)));
+  return { cardW, gap, pitch: cardW + gap };
+}
+
+function normOffset(val: number, total: number): number {
+  if (total <= 0) return val;
+  let x = val % total;
+  if (x > 0) x -= total;
+  return x === 0 ? 0 : x;
+}
+
+function wrapCardX(raw: number, total: number, pitch: number): number {
+  let x = raw % total;
+  if (x < -pitch) x += total;
+  if (x >= total - pitch) x -= total;
+  return x;
+}
+
 export const AutoReel: React.FC<AutoReelProps> = ({
   dir = 'left',
   speedSec,
   label,
   children,
 }) => {
+  const baseItems = useMemo(() => React.Children.toArray(children), [children]);
   const viewportRef = useRef<HTMLDivElement>(null);
-  const set0Ref = useRef<HTMLDivElement>(null);
-  const set1Ref = useRef<HTMLDivElement>(null);
-  const set2Ref = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const slotRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const [paused, setPaused] = useState<boolean>(() => prefersReducedMotion());
   const [hovered, setHovered] = useState(false);
@@ -50,16 +62,17 @@ export const AutoReel: React.FC<AutoReelProps> = ({
 
   const pausedRef = useRef(paused);
   const hoveredRef = useRef(hovered);
-  const repeatsRef = useRef(repeats);
   const manualPauseRef = useRef(false);
   const pauseScrollYRef = useRef(0);
   const pauseTimeRef = useRef(0);
 
-  // Motion & drag state (all refs -> 0 React re-renders during sliding/dragging!)
-  const offsetRef = useRef(0); // always strictly inside (-w, 0]
-  const setWidthRef = useRef(0); // width of 1 full set (repeats * rawW)
-  const rawWidthRef = useRef(0); // width of 1 unrepeated copy of children
-  const velRef = useRef(0); // px/s for post-swipe momentum
+  // Motion & layout refs (0 React re-renders during sliding/dragging!)
+  const offsetRef = useRef(0);
+  const pitchRef = useRef(279);
+  const rawTotalRef = useRef(0);
+  const totalWRef = useRef(0);
+  const velRef = useRef(0);
+  const lastHeightRef = useRef(0);
 
   const draggingRef = useRef(false);
   const axisLockedRef = useRef<'none' | 'x' | 'y'>('none');
@@ -72,22 +85,43 @@ export const AutoReel: React.FC<AutoReelProps> = ({
 
   pausedRef.current = paused;
   hoveredRef.current = hovered;
-  repeatsRef.current = repeats;
 
-  const wrapOffset = useCallback((val: number, w: number): number => {
-    if (w <= 0) return val;
-    let x = val % w;
-    if (x > 0) x -= w;
-    return x === 0 ? 0 : x;
+  const totalSlots = baseItems.length * repeats;
+
+  const layoutCards = useCallback((offset: number) => {
+    const pitch = pitchRef.current;
+    const totalW = totalWRef.current;
+    if (totalW <= 0 || pitch <= 0) return;
+
+    const slots = slotRefs.current;
+    const len = slots.length;
+    for (let i = 0; i < len; i++) {
+      const el = slots[i];
+      if (!el) continue;
+      const x = wrapCardX(i * pitch + offset, totalW, pitch);
+      el.style.transform = `translateX(${x.toFixed(1)}px)`;
+    }
   }, []);
 
-  const applyTransform = useCallback((x: number, w: number) => {
-    const s0 = set0Ref.current;
-    const s1 = set1Ref.current;
-    const s2 = set2Ref.current;
-    if (s0) s0.style.transform = `translate3d(${(x - w).toFixed(2)}px, 0, 0)`;
-    if (s1) s1.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
-    if (s2) s2.style.transform = `translate3d(${(x + w).toFixed(2)}px, 0, 0)`;
+  const syncHeight = useCallback(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    let maxH = 0;
+    const slots = slotRefs.current;
+    for (let i = 0; i < slots.length; i++) {
+      const el = slots[i];
+      if (!el) continue;
+      const card = el.firstElementChild as HTMLElement | null;
+      const h = card ? Math.max(card.offsetHeight, card.scrollHeight) : el.offsetHeight;
+      if (h > maxH) maxH = h;
+    }
+    if (maxH > 0) {
+      const nextH = Math.ceil(maxH);
+      if (nextH !== lastHeightRef.current) {
+        lastHeightRef.current = nextH;
+        stage.style.height = `${nextH}px`;
+      }
+    }
   }, []);
 
   const pauseNow = useCallback((manual = false) => {
@@ -109,49 +143,65 @@ export const AutoReel: React.FC<AutoReelProps> = ({
     }
   }, []);
 
-  // Measure set width & viewport width before first paint so stacked sets never overlap.
+  // Measure viewport, compute exact card width / repeat count, and lay out before first paint.
   useLayoutEffect(() => {
     const vpEl = viewportRef.current;
-    const mid = set1Ref.current;
-    if (!vpEl || !mid) return;
+    const stage = stageRef.current;
+    if (!vpEl || !stage || baseItems.length === 0) return;
 
     const measure = () => {
-      const w = mid.offsetWidth;
-      const vp = vpEl.clientWidth;
-      if (w <= 0) return;
+      const vp = vpEl.clientWidth || window.innerWidth;
+      const { cardW, pitch } = calcMetrics(vp);
+      const rawTotal = baseItems.length * pitch;
+      const needed = rawTotal > 0 ? Math.max(1, Math.min(4, Math.ceil((vp + pitch) / rawTotal))) : 1;
 
-      const curRepeats = Math.max(1, repeatsRef.current);
-      const rawW = w / curRepeats;
-      rawWidthRef.current = rawW;
+      stage.style.setProperty('--ks-reel-w', `${cardW}px`);
+      pitchRef.current = pitch;
+      rawTotalRef.current = rawTotal;
 
-      if (vp > 0 && rawW > 0) {
-        const needed = Math.max(1, Math.min(4, Math.ceil(vp / rawW)));
-        if (needed !== curRepeats) {
-          repeatsRef.current = needed;
-          setRepeats(needed);
-        }
+      const prevTotal = totalWRef.current;
+      const nextTotal = baseItems.length * needed * pitch;
+      totalWRef.current = nextTotal;
+
+      if (needed !== repeats) {
+        setRepeats(needed);
       }
 
-      const prevW = setWidthRef.current;
-      setWidthRef.current = w;
-
-      if (prevW <= 0) {
-        offsetRef.current = dir === 'right' ? wrapOffset(-w * 0.5, w) : 0;
-      } else if (Math.abs(w - prevW) > 1) {
-        const progress = wrapOffset(offsetRef.current, prevW) / prevW;
-        offsetRef.current = wrapOffset(progress * w, w);
+      if (prevTotal <= 0) {
+        offsetRef.current = dir === 'right' ? normOffset(-nextTotal * 0.5, nextTotal) : 0;
+      } else if (Math.abs(nextTotal - prevTotal) > 1) {
+        const progress = normOffset(offsetRef.current, prevTotal) / prevTotal;
+        offsetRef.current = normOffset(progress * nextTotal, nextTotal);
       }
-      applyTransform(offsetRef.current, w);
+
+      layoutCards(offsetRef.current);
+      syncHeight();
     };
 
     measure();
     const ro = new ResizeObserver(measure);
-    ro.observe(mid);
     ro.observe(vpEl);
-    return () => ro.disconnect();
-  }, [dir, repeats, applyTransform, wrapOffset]);
+    // Watch viewport & all card heights (fonts/images finishing load).
+    for (let i = 0; i < slotRefs.current.length; i++) {
+      const el = slotRefs.current[i];
+      if (el) ro.observe(el);
+    }
 
-  // Single clean rAF loop driving both auto-sliding AND post-swipe momentum.
+    window.addEventListener('resize', measure, { passive: true });
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, [baseItems.length, dir, repeats, layoutCards, syncHeight]);
+
+  // Keep slotRefs array length trimmed when item count/repeats change.
+  useEffect(() => {
+    slotRefs.current.length = totalSlots;
+    layoutCards(offsetRef.current);
+    syncHeight();
+  }, [totalSlots, layoutCards, syncHeight]);
+
+  // Single rAF loop driving both auto-sliding AND post-swipe momentum.
   useEffect(() => {
     let rafId = 0;
     let last = performance.now();
@@ -160,21 +210,20 @@ export const AutoReel: React.FC<AutoReelProps> = ({
       const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
       last = now;
 
-      const w = setWidthRef.current;
-      if (w > 0 && !draggingRef.current) {
+      const totalW = totalWRef.current;
+      if (totalW > 0 && !draggingRef.current) {
         if (Math.abs(velRef.current) > 4) {
-          // Smooth inertia glide after a manual swipe.
-          offsetRef.current = wrapOffset(offsetRef.current + velRef.current * dt, w);
-          applyTransform(offsetRef.current, w);
+          offsetRef.current = normOffset(offsetRef.current + velRef.current * dt, totalW);
+          layoutCards(offsetRef.current);
           velRef.current *= Math.pow(0.92, dt * 60);
         } else {
           velRef.current = 0;
           if (!pausedRef.current && !hoveredRef.current) {
-            const baseW = rawWidthRef.current > 0 ? rawWidthRef.current : w;
+            const baseW = rawTotalRef.current > 0 ? rawTotalRef.current : totalW;
             const pxPerSec = baseW / Math.max(12, speedSec);
             const delta = (dir === 'right' ? 1 : -1) * pxPerSec * dt;
-            offsetRef.current = wrapOffset(offsetRef.current + delta, w);
-            applyTransform(offsetRef.current, w);
+            offsetRef.current = normOffset(offsetRef.current + delta, totalW);
+            layoutCards(offsetRef.current);
           }
         }
       }
@@ -184,9 +233,9 @@ export const AutoReel: React.FC<AutoReelProps> = ({
 
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [dir, speedSec, applyTransform, wrapOffset]);
+  }, [dir, speedSec, layoutCards]);
 
-  // Resume auto-sliding automatically when the user scrolls the page vertically.
+  // Auto-resume when user scrolls page vertically (unless manually paused).
   useEffect(() => {
     const onWindowScroll = () => {
       if (!pausedRef.current || manualPauseRef.current || draggingRef.current) return;
@@ -215,8 +264,6 @@ export const AutoReel: React.FC<AutoReelProps> = ({
     lastMoveTimeRef.current = performance.now();
     startOffsetRef.current = offsetRef.current;
 
-    // Pause right away on any touch inside the reel (if user turns out to be
-    // scrolling vertically, onTouchMove restores sliding automatically).
     pauseNow(manualPauseRef.current);
   };
 
@@ -232,7 +279,6 @@ export const AutoReel: React.FC<AutoReelProps> = ({
     }
 
     if (axisLockedRef.current === 'y') {
-      // User is just scrolling the page vertically — let it scroll & keep sliding.
       draggingRef.current = false;
       if (!manualPauseRef.current) {
         resumeNow();
@@ -241,10 +287,10 @@ export const AutoReel: React.FC<AutoReelProps> = ({
     }
 
     movedRef.current = true;
-    const w = setWidthRef.current;
-    if (w > 0) {
-      offsetRef.current = wrapOffset(startOffsetRef.current + dx, w);
-      applyTransform(offsetRef.current, w);
+    const totalW = totalWRef.current;
+    if (totalW > 0) {
+      offsetRef.current = normOffset(startOffsetRef.current + dx, totalW);
+      layoutCards(offsetRef.current);
     }
 
     const now = performance.now();
@@ -289,10 +335,10 @@ export const AutoReel: React.FC<AutoReelProps> = ({
       if (!draggingRef.current) return;
       const dx = e.clientX - startXRef.current;
       if (Math.abs(dx) > 4) movedRef.current = true;
-      const w = setWidthRef.current;
-      if (w > 0) {
-        offsetRef.current = wrapOffset(startOffsetRef.current + dx, w);
-        applyTransform(offsetRef.current, w);
+      const totalW = totalWRef.current;
+      if (totalW > 0) {
+        offsetRef.current = normOffset(startOffsetRef.current + dx, totalW);
+        layoutCards(offsetRef.current);
       }
       const now = performance.now();
       const dt = (now - lastMoveTimeRef.current) / 1000;
@@ -314,10 +360,9 @@ export const AutoReel: React.FC<AutoReelProps> = ({
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('mouseup', onMouseUp);
     };
-  }, [applyTransform, wrapOffset]);
+  }, [layoutCards]);
 
   const onClickCapture = (e: React.MouseEvent) => {
-    // Only swallow a stray click right after a horizontal drag/swipe.
     if (movedRef.current) {
       e.preventDefault();
       e.stopPropagation();
@@ -327,10 +372,16 @@ export const AutoReel: React.FC<AutoReelProps> = ({
     pauseNow(false);
   };
 
-  const renderSetContent = () =>
-    Array.from({ length: repeats }, (_, idx) => (
-      <React.Fragment key={idx}>{children}</React.Fragment>
-    ));
+  const slots: { key: string; node: React.ReactNode; hidden: boolean }[] = [];
+  for (let r = 0; r < repeats; r++) {
+    for (let i = 0; i < baseItems.length; i++) {
+      slots.push({
+        key: `${r}-${i}`,
+        node: baseItems[i],
+        hidden: r > 0,
+      });
+    }
+  }
 
   return (
     <>
@@ -352,16 +403,19 @@ export const AutoReel: React.FC<AutoReelProps> = ({
             if (e.pointerType === 'mouse') setHovered(false);
           }}
         >
-          <div className="ks-autoreel-track">
-            <div ref={set0Ref} className="ks-autoreel-set" aria-hidden="true">
-              {renderSetContent()}
-            </div>
-            <div ref={set1Ref} className="ks-autoreel-set">
-              {renderSetContent()}
-            </div>
-            <div ref={set2Ref} className="ks-autoreel-set" aria-hidden="true">
-              {renderSetContent()}
-            </div>
+          <div ref={stageRef} className="ks-autoreel-stage">
+            {slots.map((slot, idx) => (
+              <div
+                key={slot.key}
+                ref={(el) => {
+                  slotRefs.current[idx] = el;
+                }}
+                className="ks-autoreel-slot"
+                aria-hidden={slot.hidden ? true : undefined}
+              >
+                {slot.node}
+              </div>
+            ))}
           </div>
         </div>
       </div>

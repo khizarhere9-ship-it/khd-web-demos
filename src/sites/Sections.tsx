@@ -109,7 +109,7 @@ export const StorySection: React.FC<SectionProps> = ({ section, index, config, c
 };
 
 /* ── COLLECTION ─────────────────────────────────────────────── */
-const ItemCard: React.FC<{ item: SiteItem; config: SiteConfig; delay: number; noReveal?: boolean }> = ({ item, config, delay, noReveal }) => {
+const ItemCard: React.FC<{ item: SiteItem; config: SiteConfig; delay: number; noReveal?: boolean; eager?: boolean }> = ({ item, config, delay, noReveal, eager }) => {
   const cart = useCart();
   const line = cart.lines.find((l) => l.id === item.id);
   return (
@@ -118,7 +118,12 @@ const ItemCard: React.FC<{ item: SiteItem; config: SiteConfig; delay: number; no
       {...(noReveal ? {} : { 'data-reveal': '', style: d(delay) })}
     >
       <div className="ks-item-media ks-img">
-        <img src={item.img} alt={item.name} loading="lazy" />
+        <img
+          src={item.img}
+          alt={item.name}
+          loading={eager ? 'eager' : 'lazy'}
+          decoding={eager ? 'sync' : 'async'}
+        />
         {item.tag ? <span className="ks-item-tag">{item.tag}</span> : null}
       </div>
       <div className="ks-item-body">
@@ -167,7 +172,7 @@ export const CollectionSection: React.FC<SectionProps> = ({ section, index, conf
             label={motion.label}
           >
             {items.map((item, i) => (
-              <ItemCard key={`${item.id}-${i}`} item={item} config={config} delay={0} noReveal />
+              <ItemCard key={`${item.id}-${i}`} item={item} config={config} delay={0} noReveal eager />
             ))}
           </AutoReel>
         ) : (
