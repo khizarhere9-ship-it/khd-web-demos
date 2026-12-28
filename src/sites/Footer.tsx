@@ -75,7 +75,7 @@ export const Footer: React.FC<FooterProps> = ({ config, categoryTitle, navItems,
               <div>
                 <span className="ks-ft-name">{config.brand}</span>
                 <span className="ks-ft-cat">
-                  {categoryTitle} · Concept {String(config.variant).padStart(2, '0')}
+                  {categoryTitle} · {config.variant === 5 ? 'Flagship' : `Concept ${String(config.variant).padStart(2, '0')}`}
                 </span>
               </div>
             </div>

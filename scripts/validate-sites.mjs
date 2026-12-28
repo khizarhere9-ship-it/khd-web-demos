@@ -1,4 +1,4 @@
-// Validates all 60 concept sites against the plan and engine rules.
+// Validates all 64 concept sites (plus engine-built category flagships) against the plan and engine rules.
 // Usage: node scripts/validate-sites.mjs
 import { build } from 'esbuild';
 import { existsSync, readFileSync, unlinkSync } from 'node:fs';
@@ -24,7 +24,7 @@ try {
   try { unlinkSync(bundle); } catch { /* ignore */ }
 }
 
-const { ALL_SITES, FONT_AXES, SHOWROOM_CATEGORIES } = mod;
+const { ALL_SITES, FLAGSHIP_SITES = [], FONT_AXES, SHOWROOM_CATEGORIES } = mod;
 const plan = JSON.parse(readFileSync(path.join(root, 'scripts', 'site-plan.json'), 'utf8'));
 
 const errs = [];
@@ -69,26 +69,48 @@ const stringsOf = (v, out = []) => {
 };
 
 // ── global counts ──────────────────────────────────────────────
-if (ALL_SITES.length !== 60) E(`expected 60 sites, got ${ALL_SITES.length}`);
+if (ALL_SITES.length !== 64) E(`expected 64 sites, got ${ALL_SITES.length}`);
 if (!uniq(ALL_SITES.map((s) => s.slug))) E('duplicate slugs across sites');
 if (!uniq(ALL_SITES.map((s) => s.brand))) E('duplicate brands across sites');
+if (!Array.isArray(FLAGSHIP_SITES) || FLAGSHIP_SITES.length < 1) E('expected at least 1 engine-built flagship');
+if (!uniq([...ALL_SITES, ...FLAGSHIP_SITES].map((s) => s.slug))) E('duplicate slugs across concepts + flagships');
+if (!uniq([...ALL_SITES, ...FLAGSHIP_SITES].map((s) => s.brand))) E('duplicate brands across concepts + flagships');
 const catIds = SHOWROOM_CATEGORIES.map((c) => c.id);
+if (catIds.length !== 16) E(`expected 16 categories, got ${catIds.length}`);
 const siteCats = Object.keys(count(ALL_SITES.map((s) => s.category)));
 for (const c of siteCats) if (!catIds.includes(c)) E(`unknown category "${c}"`);
 for (const c of catIds) {
   const n = ALL_SITES.filter((s) => s.category === c).length;
   if (n !== 4) E(`category ${c}: expected 4 sites, got ${n}`);
 }
+for (const s of FLAGSHIP_SITES) {
+  if (!catIds.includes(s.category)) E(`flagship ${s.slug}: unknown category "${s.category}"`);
+}
 
 const houseC = count(ALL_SITES.map((s) => s.house));
-for (const [h, n] of Object.entries(houseC)) if (n !== 5) E(`house ${h} used ${n}× (expected 5)`);
+let sixHouses = 0;
+for (const [h, n] of Object.entries(houseC)) {
+  if (n !== 5 && n !== 6) E(`house ${h} used ${n}× (expected 5 or 6)`);
+  if (n === 6) sixHouses++;
+}
+if (sixHouses !== 4) E(`expected exactly 4 houses at 6 uses, got ${sixHouses} (${JSON.stringify(houseC)})`);
 const cartC = count(ALL_SITES.map((s) => s.cart?.style));
-for (const [h, n] of Object.entries(cartC)) if (n !== 10) E(`cart style ${h} used ${n}× (expected 10)`);
+let elevenCarts = 0;
+for (const [h, n] of Object.entries(cartC)) {
+  if (n !== 10 && n !== 11) E(`cart style ${h} used ${n}× (expected 10 or 11)`);
+  if (n === 11) elevenCarts++;
+}
+if (elevenCarts !== 4) E(`expected exactly 4 cart styles at 11 uses, got ${elevenCarts} (${JSON.stringify(cartC)})`);
 const dispC = count(ALL_SITES.map((s) => s.display));
 for (const [f, n] of Object.entries(dispC)) if (n > 1) E(`display font "${f}" used ${n}×`);
+for (const s of FLAGSHIP_SITES) {
+  if (dispC[s.display]) E(`flagship ${s.slug}: display font "${s.display}" overlaps a concept site`);
+}
 const heroC = count(ALL_SITES.map((s) => s.hero?.kind));
 console.log('hero mix:', JSON.stringify(heroC));
 console.log('theme mix:', JSON.stringify(count(ALL_SITES.map((s) => s.defaultTheme))));
+console.log('house mix:', JSON.stringify(houseC));
+console.log('cart mix:', JSON.stringify(cartC));
 
 // ── plan cross-check ───────────────────────────────────────────
 const planSlugs = new Set(plan.map((p) => p.slug));
@@ -130,10 +152,13 @@ let totalItems = 0;
 const kindUsage = {};
 const layoutUsage = {};
 
-for (const s of ALL_SITES) {
+const REVIEW_SITES = [...ALL_SITES, ...FLAGSHIP_SITES];
+for (const s of REVIEW_SITES) {
   const tag = s.slug || '(no slug)';
+  const isFlagship = s.variant === 5;
   if (!/^[a-z0-9-]+$/.test(s.slug)) E(`${tag}: slug not url-safe`);
-  if (![1, 2, 3, 4].includes(s.variant)) E(`${tag}: bad variant ${s.variant}`);
+  if (isFlagship ? !FLAGSHIP_SITES.includes(s) : ![1, 2, 3, 4].includes(s.variant)) E(`${tag}: bad variant ${s.variant}`);
+  if (FLAGSHIP_SITES.includes(s) && !isFlagship) E(`${tag}: flagship must use variant 5`);
   if (!(s.body in FONT_AXES)) E(`${tag}: body font "${s.body}" not in FONT_AXES`);
   if (!(s.display in FONT_AXES)) E(`${tag}: display font "${s.display}" not in FONT_AXES`);
   if (s.body === s.display) E(`${tag}: body and display font are identical`);
@@ -234,7 +259,6 @@ for (const s of ALL_SITES) {
   if (s.navCta) checkHref(s.navCta.href, 'navCta');
   if (!s.navCta) W(`${tag}: no navCta`);
 
-  let ctasToCollections = 0;
   secs.forEach((sec, i) => {
     const where = `s-${i + 1}:${sec.kind}`;
     if (sec.title) {
@@ -310,11 +334,6 @@ for (const s of ALL_SITES) {
     }
   });
 
-  // collection href check
-  const collectionIdx = secs.findIndex((x) => x.kind === 'collection');
-  void collectionIdx;
-  void ctasToCollections;
-
   // images exist
   const urls = new Set();
   const collect = (u) => { if (typeof u === 'string' && u.startsWith('/')) urls.add(u); };
@@ -345,8 +364,6 @@ for (const s of ALL_SITES) {
 console.log('sections total:', totalSections, 'avg:', (totalSections / ALL_SITES.length).toFixed(1));
 console.log('collection items total:', totalItems);
 console.log('section kinds:', JSON.stringify(kindUsage));
-const unusedIcons = [...ICONS].filter((i) => !stringsOf(ALL_SITES).length);
-void unusedIcons;
 
 if (warns.length) {
   console.log(`\nWARNINGS (${warns.length}):`);
@@ -358,4 +375,4 @@ if (errs.length) {
   for (const e of errs) console.error('  x', e);
   process.exit(1);
 }
-console.log(`\nALL CHECKS PASSED — ${ALL_SITES.length} concept sites across ${catIds.length} categories.`);
+console.log(`\nALL CHECKS PASSED — ${ALL_SITES.length} concept sites across ${catIds.length} categories (+${FLAGSHIP_SITES.length} engine-built flagship: ${FLAGSHIP_SITES.map((s) => s.slug).join(', ')}).`);

@@ -1,5 +1,33 @@
 import { useEffect, useRef, useState } from 'react';
+import type React from 'react';
 import Lenis from 'lenis';
+import { useBrandTheme } from '../shared/theme/useBrandTheme';
+
+/**
+ * Touch hold-to-pause helper for infinite marquees, auto-sliding reels and
+ * carousels. While a finger rests on the strip the motion pauses; the moment
+ * the finger lifts (or the browser cancels the pointer for a scroll) it
+ * resumes infinitely. Mouse hover pauses are handled separately in CSS behind
+ * `@media (hover: hover) and (pointer: fine)` so mobile never gets a sticky
+ * `:hover` pause after a tap.
+ */
+export function useHoldPause() {
+  const [held, setHeld] = useState(false);
+  const release = () => setHeld(false);
+  const bind = {
+    onPointerDown: (e: React.PointerEvent) => {
+      if (e.pointerType !== 'mouse') setHeld(true);
+    },
+    onPointerUp: release,
+    onPointerCancel: release,
+    onPointerLeave: release,
+    onTouchStart: () => setHeld(true),
+    onTouchEnd: release,
+    onTouchCancel: release,
+    onBlur: release,
+  };
+  return { held, bind };
+}
 
 export function prefersReducedMotion(): boolean {
   return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -78,26 +106,18 @@ export function useSmoothScroll(enabled: boolean, key: string) {
   return lenisRef;
 }
 
-/** Persisted light/dark preference per site slug. */
+/**
+ * Persisted light/dark preference per site slug.
+ * Shares the showroom-wide `theme:<brand>` storage contract (via
+ * useBrandTheme) so concept sites, legacy flagships and the showroom
+ * all persist preferences the same way, and `system` is honoured if
+ * it is ever stored for a site. The header exposes a two-way toggle
+ * because every concept is art-directed around a specific default.
+ */
 export function useSiteTheme(slug: string, fallback: 'light' | 'dark') {
-  const storageKey = `ks:theme:${slug}`;
-  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    try {
-      const saved = localStorage.getItem(storageKey);
-      if (saved === 'light' || saved === 'dark') return saved;
-    } catch {
-      /* ignore */
-    }
-    return fallback;
-  });
-  useEffect(() => {
-    try {
-      localStorage.setItem(storageKey, theme);
-    } catch {
-      /* ignore */
-    }
-  }, [theme, storageKey]);
-  return [theme, setTheme] as const;
+  const { resolved, setPreference } = useBrandTheme(`site:${slug}`, fallback);
+  const setTheme = (next: 'light' | 'dark') => setPreference(next);
+  return [resolved, setTheme] as const;
 }
 
 /** Tracks whether the page has scrolled (for sticky header states). */

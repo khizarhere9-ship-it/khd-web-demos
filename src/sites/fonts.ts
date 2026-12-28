@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
 
 /**
- * Google Fonts axis map for every typeface used by the 60 concept sites.
+ * Google Fonts axis map for every typeface used by the 64 concept sites and the
+ * engine-built Qila Industries flagship.
  * Empty string = single upright 400 style (just `family=Name`).
  */
 export const FONT_AXES: Record<string, string> = {
@@ -66,6 +67,12 @@ export const FONT_AXES: Record<string, string> = {
   'Black Ops One': '',
   'Staatliches': '',
   'Zen Dots': '',
+  // ── 16th category (Industrial, Electrical & Solar) + Qila flagship ──
+  'Archivo Black': '',
+  'Instrument Serif': 'ital@0;1',
+  'Tomorrow': 'wght@400;500;600;700;800',
+  'Epilogue': 'wght@400..800',
+  'Limelight': '',
 
   // ── Body faces ─────────────────────────────────────────────────
   'Manrope': 'wght@400..700',

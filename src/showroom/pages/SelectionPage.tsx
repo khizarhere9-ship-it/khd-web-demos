@@ -6,6 +6,7 @@ import {
   ArrowUpRight,
   Bookmark,
   Compass,
+  Crown,
   Layers,
   MessageCircle,
   Monitor,
@@ -20,44 +21,25 @@ import type { SiteConfig } from '../../sites/types';
 import { getSitesByCategory } from '../../sites/registry';
 import { HOUSES, HERO_LABELS, CART_LABELS } from '../../sites/houses';
 import { SHOWROOM_CATEGORIES } from '../../data/categories';
+import { categoryShort } from '../../data/categoryShort';
 import { buildShowroomInquiryUrl } from '../../config/business-contact';
 import '../../sites/css/selection.css';
-
-const SHORT_LABELS: Record<string, string> = {
-  restaurant: 'Restaurant',
-  clothing: 'Clothing',
-  jewellery: 'Jewellery',
-  salon: 'Salon',
-  perfume: 'Perfume',
-  gym: 'Gym',
-  'real-estate': 'Real Estate',
-  architecture: 'Architecture',
-  clinic: 'Clinic',
-  education: 'Education',
-  hotel: 'Hotel',
-  travel: 'Travel',
-  automobile: 'Automobile',
-  events: 'Events',
-  agency: 'Agency',
-};
 
 const UPPERCASE_HOUSES = new Set(['brut', 'cinema', 'tech', 'kinetic', 'deco']);
 
 const stripMarks = (s: string) => s.replace(/[*_]/g, '');
 
-const previewVars = (site: SiteConfig): React.CSSProperties => {
-  const p = site.defaultTheme === 'dark' ? site.dark : site.light;
-  return {
-    '--p-bg': p.bg,
-    '--p-ink': p.ink,
-    '--p-accent': p.accent,
-    '--p-accent-ink': p.accentInk ?? '#ffffff',
-    '--p-accent2': p.accent,
+const previewVars = (site: SiteConfig): React.CSSProperties =>
+  ({
+    '--p-bg': (site.defaultTheme === 'dark' ? site.dark : site.light).bg,
+    '--p-ink': (site.defaultTheme === 'dark' ? site.dark : site.light).ink,
+    '--p-accent': (site.defaultTheme === 'dark' ? site.dark : site.light).accent,
+    '--p-accent-ink': (site.defaultTheme === 'dark' ? site.dark : site.light).accentInk ?? '#ffffff',
+    '--p-accent2': (site.defaultTheme === 'dark' ? site.dark : site.light).accent,
     '--p-display': `'${site.display}'`,
     '--p-body': `'${site.body}'`,
     '--p-case': UPPERCASE_HOUSES.has(site.house) ? 'uppercase' : 'none',
-  } as React.CSSProperties;
-};
+  }) as React.CSSProperties;
 
 const ConceptCard: React.FC<{ site: SiteConfig; index: number }> = ({ site, index }) => {
   const house = HOUSES[site.house];
@@ -73,6 +55,18 @@ const ConceptCard: React.FC<{ site: SiteConfig; index: number }> = ({ site, inde
       style={previewVars(site)}
       aria-label={`Open ${site.brand} — ${house.label} concept website`}
     >
+      <div className="kc-chrome" aria-hidden="true">
+        <span className="kc-chrome-dots">
+          <i />
+          <i />
+          <i />
+        </span>
+        <span className="kc-chrome-url">khdigital.showroom/site/{site.slug}</span>
+        <span className="kc-chrome-tag">
+          {site.defaultTheme === 'dark' ? 'Dark-first' : 'Light-first'}
+        </span>
+      </div>
+
       <div className="kc-preview" data-house={site.house} aria-hidden="true">
         <div className="kc-preview-image">
           <img src={site.hero.images[0]} alt="" loading="lazy" draggable={false} />
@@ -87,14 +81,16 @@ const ConceptCard: React.FC<{ site: SiteConfig; index: number }> = ({ site, inde
           </span>
         </div>
         <div className="kc-preview-mid">
-          <span className="kc-preview-house">
-            {site.hero.eyebrow}
-          </span>
+          <span className="kc-preview-house">{site.hero.eyebrow}</span>
           <p className="kc-preview-title">{previewTitle}</p>
         </div>
         <div className="kc-preview-bottom">
           <span>
-            {site.cursor ? 'Slow royal cursor' : site.hero.kind === 'slider' ? 'Slider hero' : heroLabel}
+            {site.cursor
+              ? 'Slow royal cursor'
+              : site.hero.kind === 'slider'
+                ? 'Slider hero'
+                : heroLabel}
           </span>
           <span className="kc-preview-btn">
             {site.navCta?.label ?? 'Explore'} <ArrowRight size={12} strokeWidth={2.4} />
@@ -134,27 +130,14 @@ const ConceptCard: React.FC<{ site: SiteConfig; index: number }> = ({ site, inde
         </div>
 
         <div className="kc-card-foot">
-          <span
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 7,
-              minWidth: 0,
-            }}
-          >
+          <span className="kc-card-foot-info">
             <Palette size={13} strokeWidth={2} style={{ flexShrink: 0 }} />
             <span className="kc-swatches" aria-hidden="true">
               <i style={{ background: palette.bg }} />
               <i style={{ background: palette.ink }} />
               <i style={{ background: palette.accent }} />
             </span>
-            <span
-              style={{
-                overflow: 'hidden',
-                textOverflow: 'ellipsis',
-                whiteSpace: 'nowrap',
-              }}
-            >
+            <span className="kc-card-foot-text">
               {(site.services ?? []).slice(0, 2).join(' · ')}
             </span>
           </span>
@@ -190,16 +173,20 @@ export const SelectionPage: React.FC = () => {
   if (!category) return <Navigate to="/categories" replace />;
 
   const flagship = category;
+  const isOriginalFlagship = category.id === 'restaurant';
+  const flagshipBadge = isOriginalFlagship ? 'Original flagship · 01' : 'Flagship · 05';
   const slowCursorCount = sites.filter((s) => s.cursor).length;
   const sliderCount = sites.filter((s) => s.hero.kind === 'slider').length;
-  const shortLabel = SHORT_LABELS[category.id] ?? category.categoryName;
+  const shortLabel = categoryShort(category.id, category.categoryName);
 
   return (
     <div className="kc-page">
-      <div className="kc-wrap">
+      <div className="sr-wrap">
+        {/* ── Topbar: back + 16-industry switcher ─────────────── */}
         <div className="kc-topbar">
           <Link to="/categories" className="kc-crumb">
-            <ArrowLeft size={14} strokeWidth={2} /> All 15 industries
+            <ArrowLeft size={14} strokeWidth={2.2} aria-hidden="true" />
+            All {SHOWROOM_CATEGORIES.length} industries
           </Link>
           <nav className="kc-switcher" aria-label="Switch industry">
             {SHOWROOM_CATEGORIES.map((c) => (
@@ -207,15 +194,18 @@ export const SelectionPage: React.FC = () => {
                 key={c.id}
                 to={`/collections/${c.id}`}
                 data-active={c.id === category.id ? 'true' : 'false'}
+                aria-current={c.id === category.id ? 'page' : undefined}
               >
-                {c.number} · {SHORT_LABELS[c.id] ?? c.categoryName}
+                <span>{c.number}</span>
+                {categoryShort(c.id, c.categoryName)}
               </Link>
             ))}
           </nav>
         </div>
 
+        {/* ── Hero ────────────────────────────────────────────── */}
         <header className="kc-hero">
-          <div>
+          <div className="kc-hero-copy sr-reveal">
             <p className="kc-eyebrow">
               Industry {category.number} · {category.group} · 5 websites
             </p>
@@ -223,23 +213,39 @@ export const SelectionPage: React.FC = () => {
               {category.categoryName} <em>— five directions.</em>
             </h1>
             <p className="kc-lead">
-              Choose how your industry should feel online. Four brand-new 2D concept websites —
-              each with its own house, palette, typography, hero, motion and cart — plus the
-              original {flagship.brandName} flagship. Click any direction to open the full,
-              scrollable website.
+              Choose how your industry should feel online. Four brand-new 2D concept websites — each
+              with its own design house, palette, typography, hero, motion and cart — plus the{' '}
+              {flagship.brandName} flagship. Click any direction to open the full, scrollable
+              website.
             </p>
+            <div className="kc-hero-meta">
+              <span className="kc-meta-item">
+                <span className="kc-swatches" aria-hidden="true">
+                  <i style={{ background: category.palette.bg }} />
+                  <i style={{ background: category.palette.text }} />
+                  <i style={{ background: category.palette.accent }} />
+                </span>
+                {category.palette.bg} · {category.palette.accent}
+              </span>
+              <span className="kc-meta-item">
+                <Type size={13} strokeWidth={2} aria-hidden="true" /> {category.fonts}
+              </span>
+              <span className="kc-meta-item">
+                <Layers size={13} strokeWidth={2} aria-hidden="true" /> 4 new concepts + 1 flagship
+              </span>
+            </div>
           </div>
 
-          <aside className="kc-hero-side">
+          <aside className="kc-hero-side sr-reveal sr-reveal-2">
             <div className="kc-hero-note">
-              <strong>{sites.length + 1} websites</strong>
+              <strong>{sites.length + 1} websites, one industry</strong>
               <span>
                 {sites.length} new 2D concepts + 1 flagship. Every concept is a fully built,
-                mobile-friendly website with cart, WhatsApp enquiry and Khizar Hayat / KH Digital
-                credit.
+                mobile-friendly website with its own cart or enquiry flow and Khizar Hayat / KH
+                Digital credit.
               </span>
-              <div className="kc-chiprow" style={{ marginTop: 2 }}>
-                <span className="kc-chip">
+              <div className="kc-chiprow">
+                <span className="kc-chip" data-tone="accent">
                   <Sparkles size={12} strokeWidth={2} /> {sites.length} new concepts
                 </span>
                 {slowCursorCount > 0 ? (
@@ -259,14 +265,20 @@ export const SelectionPage: React.FC = () => {
                 Jump to the flagship
                 <small>{flagship.brandName}</small>
               </span>
-              <ArrowRight size={16} strokeWidth={2.2} />
+              <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
             </a>
           </aside>
         </header>
 
+        {/* ── Four concept directions ─────────────────────────── */}
         <div className="kc-section-head">
-          <h2>Pick a concept direction</h2>
-          <p>4 new concepts · 0% overlap with each other or the flagship</p>
+          <div>
+            <span className="kc-kicker">Four new directions</span>
+            <h2>Pick a concept direction</h2>
+          </div>
+          <p>
+            {sites.length} new concepts · 0% overlap with each other or the flagship
+          </p>
         </div>
 
         <div className="kc-grid">
@@ -275,9 +287,17 @@ export const SelectionPage: React.FC = () => {
           ))}
         </div>
 
-        <div className="kc-section-head" id="kc-flagship" style={{ scrollMarginTop: 90 }}>
-          <h2>The flagship website</h2>
-          <p>Existing full experience · 5th website in this category</p>
+        {/* ── Flagship website ────────────────────────────────── */}
+        <div className="kc-section-head" id="kc-flagship" style={{ scrollMarginTop: 100 }}>
+          <div>
+            <span className="kc-kicker">The fifth website</span>
+            <h2>The flagship website</h2>
+          </div>
+          <p>
+            {isOriginalFlagship
+              ? 'Original flagship · the site that started the showroom'
+              : 'Flagship website · 5th website in this category'}
+          </p>
         </div>
 
         <Link
@@ -285,16 +305,38 @@ export const SelectionPage: React.FC = () => {
           className="kc-flag"
           aria-label={`Open flagship ${flagship.brandName} website`}
         >
-          <div className="kc-flag-media">
-            <img src={flagship.previewImage} alt={flagship.brandName} loading="lazy" draggable={false} />
-            <span className="kc-flag-badge">Flagship · 5th website</span>
+          <div className="kc-chrome kc-flag-chrome" aria-hidden="true">
+            <span className="kc-chrome-dots">
+              <i />
+              <i />
+              <i />
+            </span>
+            <span className="kc-chrome-url">khdigital.showroom{flagship.route}</span>
+            <span className="kc-chrome-tag">{flagshipBadge}</span>
           </div>
+
+          <div className="kc-flag-media">
+            <img
+              src={flagship.previewImage}
+              alt={`${flagship.brandName} flagship website preview`}
+              loading="lazy"
+              draggable={false}
+            />
+            <span className="kc-flag-badge">
+              <Crown size={12} strokeWidth={2.2} aria-hidden="true" />
+              {flagshipBadge}
+            </span>
+          </div>
+
           <div className="kc-flag-body">
-            <span className="kc-flag-kicker">{flagship.categoryName}</span>
+            <span className="kc-flag-kicker">
+              <Crown size={12} strokeWidth={2.2} aria-hidden="true" />
+              {flagship.categoryName}
+            </span>
             <h3 className="kc-flag-brand">{flagship.brandName}</h3>
             <p className="kc-flag-text">{flagship.shortDescription}</p>
             <div className="kc-flag-meta">
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
+              <span className="kc-meta-item">
                 <span className="kc-swatches" aria-hidden="true">
                   <i style={{ background: flagship.palette.bg }} />
                   <i style={{ background: flagship.palette.text }} />
@@ -302,19 +344,22 @@ export const SelectionPage: React.FC = () => {
                 </span>
                 {flagship.palette.bg} · {flagship.palette.accent}
               </span>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                <Type size={13} strokeWidth={2} /> {flagship.fonts}
+              <span className="kc-meta-item">
+                <Type size={13} strokeWidth={2} aria-hidden="true" /> {flagship.fonts}
               </span>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                <Star size={13} strokeWidth={2} /> {flagship.features.length} signature features
+              <span className="kc-meta-item">
+                <Star size={13} strokeWidth={2} aria-hidden="true" /> {flagship.features.length}{' '}
+                signature features
               </span>
             </div>
             <span className="kc-flag-cta">
-              Open flagship website <ArrowUpRight size={16} strokeWidth={2.2} />
+              Open flagship website
+              <ArrowUpRight size={16} strokeWidth={2.2} aria-hidden="true" />
             </span>
           </div>
         </Link>
 
+        {/* ── CTA strip ───────────────────────────────────────── */}
         <section className="kc-strip">
           <div>
             <h3>Want one of these directions for your own brand?</h3>
@@ -328,23 +373,14 @@ export const SelectionPage: React.FC = () => {
             target="_blank"
             rel="noreferrer"
           >
-            <MessageCircle size={16} strokeWidth={2.2} /> Discuss on WhatsApp
+            <MessageCircle size={16} strokeWidth={2.2} aria-hidden="true" /> Discuss on WhatsApp
           </a>
         </section>
 
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: 10,
-            justifyContent: 'center',
-            marginTop: 30,
-            fontSize: 12.5,
-            color: 'var(--kc-soft)',
-          }}
-        >
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-            <Bookmark size={13} strokeWidth={2} /> Every concept is a 2D-only website — no 3D anywhere
+        <div className="kc-credit">
+          <span>
+            <Bookmark size={13} strokeWidth={2} aria-hidden="true" /> Every concept is a 2D-only
+            website — no 3D anywhere
           </span>
           <span aria-hidden="true">·</span>
           <span>Crafted by Khizar Hayat · KH Digital</span>

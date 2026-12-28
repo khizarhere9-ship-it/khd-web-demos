@@ -652,7 +652,7 @@ function JewelleryDetail() {
                     : 'border-[var(--ik-line)] text-[var(--ik-ink)] hover:border-[var(--ik-accent)]'
                 }`}
               >
-                <Heart className={`h-4.5 w-4.5 ${wished ? 'fill-current' : ''}`} aria-hidden="true" />
+                <Heart className={`h-[18px] w-[18px] ${wished ? 'fill-current' : ''}`} aria-hidden="true" />
               </button>
             </div>
 

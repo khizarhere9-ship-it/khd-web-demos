@@ -176,6 +176,8 @@
 .ks-ticker-top .ks-poster-meta { color: var(--ks-muted); opacity: 1; }
 .ks-ticker-band { margin-block: clamp(16px, 2.4vw, 30px); display: grid; gap: 0; }
 .ks-ticker-line .ks-mtrack { animation-duration: var(--ks-mdur, 36s); }
+.ks-ticker-band.is-held .ks-mtrack { animation-play-state: paused; }
+.ks-ticker-band.is-held .ks-ticker-star svg { animation-play-state: paused; }
 .ks-ticker-word { display: inline-block; padding-right: 0.32em; font-family: var(--ks-display); font-weight: var(--ks-display-weight); font-size: clamp(3rem, 9.4vw, 9.4rem); line-height: 1.02; letter-spacing: var(--ks-display-track); text-transform: var(--ks-display-case); white-space: nowrap; }
 .ks-ticker-word.is-em { font-style: italic; color: var(--ks-accent); }
 .ks-ticker-word.is-out { color: transparent; -webkit-text-stroke: 1.4px var(--ks-ink); }

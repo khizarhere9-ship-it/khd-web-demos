@@ -1505,5 +1505,109 @@
    "#E2A45C"
   ],
   "hint": "Business & growth strategy consulting; calm authority, aubergine ink, copper accent."
+ },
+ {
+  "i": 60,
+  "category": "industrial",
+  "variant": 1,
+  "slug": "aahang-heavy",
+  "brand": "Aahang Heavy Industries",
+  "house": "brut",
+  "hero": "poster",
+  "cartStyle": "drawer",
+  "cartLabel": "RFQ",
+  "display": "Archivo Black",
+  "body": "Red Hat Text",
+  "defaultTheme": "dark",
+  "light": [
+   "#ECE8E1",
+   "#141619",
+   "#B4451C"
+  ],
+  "dark": [
+   "#0E1012",
+   "#F0EBE1",
+   "#E8703A",
+   "#0E1012"
+  ],
+  "hint": "Heavy steel fabrication, CNC machining & plant maintenance works in Lahore; raw foundry grit, furnace orange on soot black."
+ },
+ {
+  "i": 61,
+  "category": "industrial",
+  "variant": 2,
+  "slug": "aftab-energy",
+  "brand": "Aftab Energy",
+  "house": "lumen",
+  "hero": "frame",
+  "cartStyle": "tray",
+  "cartLabel": "Solar Quote",
+  "display": "Instrument Serif",
+  "body": "Jost",
+  "defaultTheme": "light",
+  "light": [
+   "#F7F1E4",
+   "#16231D",
+   "#A9711A"
+  ],
+  "dark": [
+   "#0B1A16",
+   "#F4ECDC",
+   "#E8B341",
+   "#0B1A16"
+  ],
+  "hint": "Luxury solar design-and-build atelier for homes, farms and estates; warm ivory, deep green, burnished gold at golden hour."
+ },
+ {
+  "i": 62,
+  "category": "industrial",
+  "variant": 3,
+  "slug": "arcline-electrical",
+  "brand": "Arcline Electrical",
+  "house": "tech",
+  "hero": "type",
+  "cartStyle": "ticket",
+  "cartLabel": "Work Order",
+  "display": "Tomorrow",
+  "body": "Urbanist",
+  "defaultTheme": "dark",
+  "light": [
+   "#F0F2F0",
+   "#0D1514",
+   "#0B7D74"
+  ],
+  "dark": [
+   "#07100F",
+   "#E7F1EE",
+   "#43E0C4",
+   "#07100F"
+  ],
+  "hint": "Switchgear, 11 kV substations, automation & UPS rooms for zero-downtime industry; HUD teal glow on instrument black."
+ },
+ {
+  "i": 63,
+  "category": "industrial",
+  "variant": 4,
+  "slug": "bolt-brass",
+  "brand": "Bolt & Brass",
+  "house": "swiss",
+  "hero": "duo",
+  "cartStyle": "sheet",
+  "cartLabel": "Parts List",
+  "display": "Epilogue",
+  "body": "Manrope",
+  "defaultTheme": "light",
+  "light": [
+   "#F0F0EE",
+   "#14181C",
+   "#9A6A2E"
+  ],
+  "dark": [
+   "#0E1114",
+   "#ECEDE8",
+   "#D9A45B",
+   "#0E1114"
+  ],
+  "hint": "Precision hardware, architectural fittings, tools & workshop storage house; Swiss grid, bone paper, brass brown and steel ink."
  }
 ]

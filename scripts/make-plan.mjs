@@ -1,4 +1,4 @@
-// One-off generator: builds scripts/site-plan.json (60 concept sites) and verifies balance.
+// One-off generator: builds scripts/site-plan.json (64 concept sites) and verifies balance.
 import { writeFileSync } from 'node:fs';
 
 const BODY = [
@@ -10,7 +10,7 @@ const BODY = [
   'DM Sans', 'Tajawal', 'Almarai', 'Cairo', 'Vazirmatn',
 ];
 
-// cat, v, slug, brand, house, hero, cart, label, display, theme, light, dark, hint
+// cat, v, slug, brand, house, hero, cart, label, display, theme, light, dark, hint [, bodyOverride]
 const R = [
   ['restaurant', 1, 'tandoor-ember', 'Tandoor & Ember', 'brut', 'poster', 'drawer', 'Bag', 'Rozha One', 'light', ['#F3E7D3', '#22150D', '#C8391B'], ['#1A120D', '#F5E8D6', '#F26B2E'], 'Smoky desi charcoal grill & karahi house in Karachi; loud, fiery, bold street-food energy.'],
   ['restaurant', 2, 'sazon-street', 'Sazón Street', 'zine', 'collage', 'tray', 'Order', 'Pacifico', 'light', ['#FFF3D6', '#1E1A17', '#D92B4B'], ['#17120F', '#FFF1DC', '#FFB627'], 'Mexican street taqueria & cantina; playful, sunny, salsa & lime energy.'],
@@ -86,6 +86,11 @@ const R = [
   ['agency', 2, 'pixel-quill', 'Pixel Quill Studio', 'tech', 'slider', 'sheet', 'Brief', 'Michroma', 'dark', ['#F0F4F8', '#0B131C', '#0369A1'], ['#0A0F14', '#E6F1F5', '#38BDF8'], 'Web, app & product engineering studio; dark IDE, sky-blue glow, precise systems.'],
   ['agency', 3, 'loud-clear', 'Loud & Clear Media', 'kinetic', 'ticker', 'ticket', 'Brief', 'Russo One', 'light', ['#F5F5F0', '#0F0F0F', '#FFE01B'], ['#0C0C0C', '#F5F5F0', '#FFE01B'], 'Performance marketing & social media agency; electric yellow + black, loud typography.'],
   ['agency', 4, 'north-node', 'North Node Consulting', 'noir', 'split', 'panel', 'Brief', 'Sora', 'light', ['#F4EFEA', '#231A24', '#B45309'], ['#141018', '#F2EDF2', '#E2A45C'], 'Business & growth strategy consulting; calm authority, aubergine ink, copper accent.'],
+
+  ['industrial', 1, 'aahang-heavy', 'Aahang Heavy Industries', 'brut', 'poster', 'drawer', 'RFQ', 'Archivo Black', 'dark', ['#ECE8E1', '#141619', '#B4451C'], ['#0E1012', '#F0EBE1', '#E8703A', '#0E1012'], 'Heavy steel fabrication, CNC machining & plant maintenance works in Lahore; raw foundry grit, furnace orange on soot black.'],
+  ['industrial', 2, 'aftab-energy', 'Aftab Energy', 'lumen', 'frame', 'tray', 'Solar Quote', 'Instrument Serif', 'light', ['#F7F1E4', '#16231D', '#A9711A'], ['#0B1A16', '#F4ECDC', '#E8B341', '#0B1A16'], 'Luxury solar design-and-build atelier for homes, farms and estates; warm ivory, deep green, burnished gold at golden hour.', 'Jost'],
+  ['industrial', 3, 'arcline-electrical', 'Arcline Electrical', 'tech', 'type', 'ticket', 'Work Order', 'Tomorrow', 'dark', ['#F0F2F0', '#0D1514', '#0B7D74'], ['#07100F', '#E7F1EE', '#43E0C4', '#07100F'], 'Switchgear, 11 kV substations, automation & UPS rooms for zero-downtime industry; HUD teal glow on instrument black.', 'Urbanist'],
+  ['industrial', 4, 'bolt-brass', 'Bolt & Brass', 'swiss', 'duo', 'sheet', 'Parts List', 'Epilogue', 'light', ['#F0F0EE', '#14181C', '#9A6A2E'], ['#0E1114', '#ECEDE8', '#D9A45B', '#0E1114'], 'Precision hardware, architectural fittings, tools & workshop storage house; Swiss grid, bone paper, brass brown and steel ink.', 'Manrope'],
 ];
 
 function hexLum(hex) {
@@ -111,7 +116,7 @@ const sites = R.map((r, i) => {
     cartStyle,
     cartLabel,
     display,
-    body: BODY[(i * 7 + 5) % BODY.length],
+    body: r[13] ?? BODY[(i * 7 + 5) % BODY.length],
     defaultTheme: theme,
     light,
     dark,
@@ -123,18 +128,28 @@ const sites = R.map((r, i) => {
 const errs = [];
 const count = (arr) => arr.reduce((m, x) => ((m[x] = (m[x] || 0) + 1), m), {});
 const uniq = (arr) => new Set(arr).size === arr.length;
-if (sites.length !== 60) errs.push(`expected 60 sites, got ${sites.length}`);
+if (sites.length !== 64) errs.push(`expected 64 sites, got ${sites.length}`);
 if (!uniq(sites.map((s) => s.slug))) errs.push('duplicate slugs');
 if (!uniq(sites.map((s) => s.brand))) errs.push('duplicate brands');
 if (!uniq(sites.map((s) => `${s.display}|${s.body}`))) errs.push('duplicate font pairs');
 if (!uniq(sites.map((s) => s.display))) errs.push('duplicate display fonts');
 const hc = count(sites.map((s) => s.house));
-for (const [k, v] of Object.entries(hc)) if (v !== 5) errs.push(`house ${k} = ${v}`);
+let sixHouses = 0;
+for (const [k, v] of Object.entries(hc)) {
+  if (v !== 5 && v !== 6) errs.push(`house ${k} = ${v}`);
+  if (v === 6) sixHouses++;
+}
+if (sixHouses !== 4) errs.push(`expected exactly 4 houses at 6 uses, got ${sixHouses}`);
 const hrc = count(sites.map((s) => s.hero));
 console.log('heroes', hrc);
 const cc = count(sites.map((s) => s.cartStyle));
 console.log('carts', cc);
-for (const [k, v] of Object.entries(cc)) if (v !== 10) errs.push(`cart ${k} = ${v}`);
+let elevenCarts = 0;
+for (const [k, v] of Object.entries(cc)) {
+  if (v !== 10 && v !== 11) errs.push(`cart ${k} = ${v}`);
+  if (v === 11) elevenCarts++;
+}
+if (elevenCarts !== 4) errs.push(`expected exactly 4 cart styles at 11 uses, got ${elevenCarts}`);
 const combo = sites.map((s) => `${s.house}|${s.hero}`);
 if (!uniq(combo)) {
   // report duplicates but don't fail
@@ -159,7 +174,7 @@ if (errs.length) {
   console.error('ERRORS:\n' + errs.join('\n'));
   process.exit(1);
 }
-console.log('bodies', count(sites.map((s) => s.body)).size, 'unique');
+console.log('bodies', Object.keys(count(sites.map((s) => s.body))).length, 'unique');
 writeFileSync(new URL('./site-plan.json', import.meta.url), JSON.stringify(sites, null, 1));
 console.log('wrote scripts/site-plan.json');
 for (const s of sites) console.log(String(s.i).padStart(2), s.category.padEnd(12), 'v' + s.variant, s.slug.padEnd(18), s.house.padEnd(8), s.hero.padEnd(9), (s.cartStyle + ':' + s.cartLabel).padEnd(16), s.display.padEnd(22), '|', s.body);

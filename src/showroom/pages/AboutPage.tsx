@@ -1,7 +1,23 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, Check, MessageSquare, Palette, PenTool, ShieldCheck, Sparkles } from 'lucide-react';
-import { buildShowroomInquiryUrl } from '../../config/business-contact';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  Mail,
+  MessageSquare,
+  Palette,
+  PenTool,
+  Phone,
+  ShieldCheck,
+  Sparkles,
+} from 'lucide-react';
+import { BUSINESS_CONTACT, buildShowroomInquiryUrl } from '../../config/business-contact';
+import { SHOWROOM_CATEGORIES } from '../../data/categories';
+
+const CATEGORY_COUNT = SHOWROOM_CATEGORIES.length; // 16
+const SITE_COUNT = CATEGORY_COUNT * 5; // 80
+const CONCEPT_COUNT = CATEGORY_COUNT * 4; // 64
 
 const PRINCIPLES = [
   {
@@ -30,50 +46,79 @@ const PRINCIPLES = [
   },
 ];
 
+const CHECKS = [
+  'No page-builder templates',
+  'Original, hand-composed layouts',
+  'Mobile-first responsive build',
+  'Accessible contrast & focus states',
+  'Light / Dark / System per brand',
+  'Clear demo labelling throughout',
+];
+
 export const AboutPage: React.FC = () => (
   <div>
-    {/* Hero */}
+    {/* ── Hero ─────────────────────────────────────────────── */}
     <section className="sr-page-hero">
-      <div className="sr-wrap py-14 md:py-24">
-        <div className="grid items-center gap-12 lg:grid-cols-12">
-          <div className="sr-reveal lg:col-span-7">
+      <div className="sr-wrap sr-page-hero-inner">
+        <div className="sr-about-grid">
+          <div className="sr-reveal">
             <span className="sr-eyebrow">The studio behind the showroom</span>
-            <h1 className="sr-display mt-5 text-[3.3rem] leading-[0.9] sm:text-7xl lg:text-[5.8rem]">
-              We don’t decorate businesses. We <span className="sr-italic text-[var(--sr-accent-text)]">position</span> them.
+            <h1 className="sr-page-title">
+              We don’t decorate businesses. We <span className="sr-italic">position</span> them.
             </h1>
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-[var(--sr-muted)]">
-              KH Digital Showroom is a working gallery of independently art-directed websites for Pakistani businesses. Instead of talking about what a great site could look like, we built fifteen of them so you can click through the idea before you commission your own.
+            <p className="sr-page-lead">
+              KH Digital Showroom is a working gallery of independently art-directed websites for
+              Pakistani businesses. Instead of talking about what a great site could look like, we
+              built {SITE_COUNT} of them across {CATEGORY_COUNT} industries so you can click through
+              the idea before you commission your own.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="sr-hero-actions">
               <Link to="/categories" className="sr-btn">
-                Explore the work <ArrowRight className="h-4 w-4" />
+                Explore the work
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-              <a href={buildShowroomInquiryUrl('Custom Website Consultation')} target="_blank" rel="noopener noreferrer" className="sr-btn sr-btn-outline">
+              <a
+                href={buildShowroomInquiryUrl('Custom Website Consultation')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="sr-btn sr-btn-outline"
+              >
                 <MessageSquare className="h-4 w-4" aria-hidden="true" />
                 Discuss your brand
               </a>
             </div>
           </div>
 
-          <div className="sr-reveal sr-reveal-2 lg:col-span-5">
-            <div className="grid grid-cols-12 gap-4">
-              <div className="col-span-8 overflow-hidden rounded-[20px] border border-[var(--sr-line)] bg-[var(--sr-surface)] shadow-[0_30px_70px_-40px_var(--sr-shadow)]">
-                <img src="/assets/industries/events/vow.jpg" alt="Everafter Events cinematic wedding preview" className="aspect-[4/5] w-full object-cover" />
+          <div className="sr-reveal sr-reveal-2">
+            <div className="sr-about-collage">
+              <div className="sr-about-img sr-about-a">
+                <img
+                  src="/assets/industries/industrial/solar-field.jpg"
+                  alt="Qila Industries utility-scale solar array — flagship preview"
+                />
               </div>
-              <div className="col-span-4 flex flex-col gap-4 pt-10">
-                <div className="overflow-hidden rounded-[16px] border border-[var(--sr-line)]">
-                  <img src="/assets/industries/travel/hiker.jpg" alt="Horizon Trails mountain preview" className="aspect-[3/4] w-full object-cover" />
-                </div>
-                <div className="overflow-hidden rounded-[16px] border border-[var(--sr-line)]">
-                  <img src="/assets/industries/jewellery/model.jpg" alt="Aurelle Fine Jewels preview" className="aspect-[3/4] w-full object-cover" />
-                </div>
+              <div className="sr-about-img sr-about-b">
+                <img
+                  src="/assets/industries/events/vow.jpg"
+                  alt="Everafter Events cinematic wedding preview"
+                />
               </div>
-              <div className="col-span-12 flex items-center justify-between gap-4 rounded-[16px] border border-[var(--sr-line)] bg-[var(--sr-surface)] px-5 py-4">
+              <div className="sr-about-img sr-about-c">
+                <img
+                  src="/assets/industries/jewellery/model.jpg"
+                  alt="Aurelle Fine Jewels editorial preview"
+                />
+              </div>
+              <div className="sr-about-plaque">
                 <div>
-                  <p className="sr-display text-3xl leading-none">15 worlds, one standard.</p>
-                  <p className="mt-1 text-xs text-[var(--sr-muted)]">Every screen, route and theme built by hand.</p>
+                  <p className="sr-about-plaque-title">{CATEGORY_COUNT} worlds, one standard.</p>
+                  <p className="sr-about-plaque-sub">
+                    Every screen, route and theme built by hand.
+                  </p>
                 </div>
-                <span className="sr-card-arrow"><ArrowUpRight className="h-4 w-4" /></span>
+                <span className="sr-card-arrow" aria-hidden="true">
+                  <ArrowUpRight className="h-4 w-4" />
+                </span>
               </div>
             </div>
           </div>
@@ -81,36 +126,64 @@ export const AboutPage: React.FC = () => (
       </div>
     </section>
 
-    {/* Manifesto */}
-    <section className="sr-wrap py-16 md:py-24">
-      <div className="grid gap-10 border-b border-[var(--sr-line)] pb-16 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-4">
+    {/* ── Stats band ───────────────────────────────────────── */}
+    <section className="sr-about-band" aria-label="Showroom in numbers">
+      <div className="sr-wrap">
+        <div className="sr-about-stats">
+          {[
+            { num: String(CATEGORY_COUNT), label: 'Industry worlds' },
+            { num: String(SITE_COUNT), label: 'Complete websites' },
+            { num: String(CONCEPT_COUNT), label: 'New 2D concepts' },
+            { num: '12', label: 'Design houses' },
+          ].map((s) => (
+            <div key={s.label} className="sr-about-stat">
+              <span className="sr-about-stat-num">
+                <em>{s.num}</em>
+              </span>
+              <span className="sr-about-stat-label">{s.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* ── Manifesto ────────────────────────────────────────── */}
+    <section className="sr-section">
+      <div className="sr-wrap sr-manifesto">
+        <div>
           <span className="sr-eyebrow">Why this exists</span>
-          <h2 className="sr-display mt-4 text-4xl leading-[0.98] sm:text-5xl">
-            Business owners deserve to <span className="sr-italic">see</span> the idea, not imagine it.
+          <h2 className="sr-why-title">
+            Business owners deserve to <span className="sr-italic">see</span> the idea, not imagine
+            it.
           </h2>
         </div>
-        <div className="space-y-5 text-[16px] leading-relaxed text-[var(--sr-muted)] sm:text-[17px] lg:col-span-8">
-          <p>
-            Most website conversations start with a collage of vague references and end with a template wearing someone else’s colours. It is hard to know what you are buying until it is already built.
-          </p>
-          <p className="text-[var(--sr-ink)]">
-            So we reversed the process. Fifteen trade categories, fifteen distinct fictional brands — each with its own type pairing, colour architecture, page structure and industry-native interactions, from variant carts and date-range pickers to step-by-step briefs and budget estimators.
-          </p>
-          <p>
-            The result is a showroom you can actually use: open a clothing atelier, change its theme, add a piece to the bag, run a demo checkout. Then picture the same level of care applied to your logo, your menu, your listings, your story.
-          </p>
-          <div className="grid gap-3 pt-2 sm:grid-cols-2">
-            {[
-              'No page-builder templates',
-              'Original, hand-composed layouts',
-              'Mobile-first responsive build',
-              'Accessible contrast & focus states',
-              'Light / Dark / System per brand',
-              'Clear demo labelling throughout',
-            ].map((item) => (
-              <div key={item} className="flex items-center gap-2.5 text-sm font-medium text-[var(--sr-ink)]">
-                <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[var(--sr-accent)] text-[var(--sr-accent-ink)]">
+        <div>
+          <div className="sr-manifesto-copy">
+            <p>
+              Most website conversations start with a collage of vague references and end with a
+              template wearing someone else’s colours. It is hard to know what you are buying until
+              it is already built.
+            </p>
+            <p>
+              <strong>
+                So we reversed the process. {CATEGORY_COUNT} trade categories, {SITE_COUNT}{' '}
+                distinct fictional websites — five complete directions per industry, each with its
+                own type pairing, colour architecture, page structure and industry-native
+                interactions, from variant carts and date-range pickers to division packages and
+                enquiry panels.
+              </strong>
+            </p>
+            <p>
+              The result is a showroom you can actually use: open a clothing atelier, change its
+              theme, add a piece to the bag, run a demo checkout. Then open a solar EPC, switch its
+              hero slide and send a project enquiry. Picture the same level of care applied to your
+              logo, your menu, your listings, your story.
+            </p>
+          </div>
+          <div className="sr-checklist">
+            {CHECKS.map((item) => (
+              <div key={item} className="sr-check-item">
+                <span className="sr-check-mark" aria-hidden="true">
                   <Check className="h-3 w-3" strokeWidth={3} />
                 </span>
                 {item}
@@ -119,52 +192,68 @@ export const AboutPage: React.FC = () => (
           </div>
         </div>
       </div>
+    </section>
 
-      {/* Principles */}
-      <div className="mt-16 md:mt-20">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <span className="sr-eyebrow">How we think</span>
-            <h2 className="sr-display mt-4 text-4xl sm:text-5xl">Four principles behind every screen.</h2>
-          </div>
-          <p className="max-w-sm text-sm leading-relaxed text-[var(--sr-muted)]">
-            The same standard applies whether we are designing a bridal studio or a car dealership.
-          </p>
+    {/* ── Principles ───────────────────────────────────────── */}
+    <section className="sr-wrap pb-16 md:pb-24">
+      <div className="sr-sec-head">
+        <div>
+          <span className="sr-eyebrow">How we think</span>
+          <h2 className="sr-sec-title">Four principles behind every screen.</h2>
         </div>
-        <div className="mt-10 grid gap-5 md:grid-cols-2">
-          {PRINCIPLES.map(({ icon: Icon, num, title, text }) => (
-            <article key={num} className="rounded-[22px] border border-[var(--sr-line)] bg-[var(--sr-surface)] p-7 sm:p-8">
-              <div className="flex items-center justify-between">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[var(--sr-bg-2)] text-[var(--sr-ink)]">
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <span className="sr-display text-4xl text-[var(--sr-muted)]/45 tabular-nums">{num}</span>
-              </div>
-              <h3 className="sr-display mt-8 text-[32px] leading-[1.02]">{title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-[var(--sr-muted)]">{text}</p>
-            </article>
-          ))}
-        </div>
+        <p className="sr-sec-lead max-w-sm">
+          The same standard applies whether we are designing a bridal studio, an industrial group
+          or a car dealership.
+        </p>
+      </div>
+      <div className="sr-principles">
+        {PRINCIPLES.map(({ icon: Icon, num, title, text }) => (
+          <article key={num} className="sr-principle">
+            <span className="sr-principle-num">{num}</span>
+            <span className="sr-principle-icon" aria-hidden="true">
+              <Icon className="h-5 w-5" />
+            </span>
+            <h3 className="sr-principle-title">{title}</h3>
+            <p className="sr-principle-text">{text}</p>
+          </article>
+        ))}
       </div>
     </section>
 
-    {/* Dark band CTA */}
-    <section className="bg-[var(--sr-bg)] pb-16 md:pb-24">
+    {/* ── CTA band ─────────────────────────────────────────── */}
+    <section className="sr-cta-sec">
       <div className="sr-wrap">
-        <div className="relative overflow-hidden rounded-[26px] bg-[var(--sr-band)] px-6 py-12 text-[var(--sr-band-ink)] sm:px-12 md:py-16">
-          <div className="pointer-events-none absolute -right-16 -top-24 h-80 w-80 rounded-full border border-white/10" aria-hidden="true" />
-          <div className="relative flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-            <div className="max-w-3xl">
-              <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#F58C68]">Your world next</span>
-              <h2 className="sr-display mt-4 text-4xl leading-[0.98] sm:text-5xl md:text-6xl">
-                See something that feels like <span className="sr-italic text-[#F58C68]">your</span> business? Let’s build the real thing.
+        <div className="sr-cta-panel">
+          <div className="sr-cta-grid">
+            <div>
+              <span className="sr-cta-eyebrow">
+                <i aria-hidden="true" /> Your world next
+              </span>
+              <h2 className="sr-cta-title">
+                See something that feels like <span className="sr-italic">your</span> business?
+                Let’s build the real thing.
               </h2>
+              <div className="sr-cta-actions">
+                <Link to="/contact" className="sr-btn sr-btn-band">
+                  Start a project
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <Link to="/categories" className="sr-btn sr-btn-ghost-band">
+                  Browse {SITE_COUNT} websites
+                </Link>
+              </div>
             </div>
-            <div className="flex shrink-0 flex-wrap gap-3">
-              <Link to="/contact" className="sr-btn sr-btn-band">
-                Start a project <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link to="/categories" className="sr-btn sr-btn-ghost-band">Browse experiences</Link>
+
+            <div className="sr-cta-contact-wrap">
+              <a href={BUSINESS_CONTACT.phoneHref} className="sr-cta-contact tabular-nums">
+                <Phone className="h-4 w-4" aria-hidden="true" />
+                {BUSINESS_CONTACT.phoneDisplay}
+              </a>
+              <a href={BUSINESS_CONTACT.emailHref} className="sr-cta-contact">
+                <Mail className="h-4 w-4" aria-hidden="true" />
+                <span className="break-all">{BUSINESS_CONTACT.email}</span>
+              </a>
+              <p className="sr-cta-city">{BUSINESS_CONTACT.city}</p>
             </div>
           </div>
         </div>

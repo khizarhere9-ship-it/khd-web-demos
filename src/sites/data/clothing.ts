@@ -283,7 +283,6 @@ export const CLOTHING_SITES: SiteConfig[] = [
       },
       {
         kind: 'cta',
-        nav: 'Next Drop',
         eyebrow: 'Drop 05 · Next Friday, 8 PM',
         title: 'Set your alarm. *Don’t blink.*',
         lead: 'Join the Sable broadcast on WhatsApp to see the next drop 24 hours before everyone else.',
@@ -356,7 +355,7 @@ export const CLOTHING_SITES: SiteConfig[] = [
           'Pure silks, organza, tulle and tissue — sourced from Lahore and Banaras.',
           'A dedicated master karigar is assigned to every bride from sketch to finish.',
         ],
-        note: 'Since 1954 | Lahore → Karachi',
+        note: 'Since 1954 | Lahore to Karachi',
         cta: { label: 'Discover the bridal edit', href: '#s-3' },
       },
       {
@@ -426,7 +425,6 @@ export const CLOTHING_SITES: SiteConfig[] = [
       },
       {
         kind: 'process',
-        nav: 'Journey',
         eyebrow: 'How it works',
         title: 'From first sketch to _final drape_',
         lead: 'A private, unhurried journey of four stages spread across your wedding season.',
@@ -599,7 +597,6 @@ export const CLOTHING_SITES: SiteConfig[] = [
       },
       {
         kind: 'faq',
-        nav: 'Good to Know',
         eyebrow: 'Good to know',
         title: 'Sizing, delivery & _returns_',
         layout: 'cards',

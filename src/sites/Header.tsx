@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { ArrowUpRight, Menu, Moon, ShoppingBag, Sun, X } from 'lucide-react';
 import type { SiteConfig } from './types';
 import { useCart } from './cartStore';
@@ -36,6 +36,19 @@ export const Header: React.FC<HeaderProps> = ({
   const cart = useCart();
   const mark = config.mark ?? autoMark(config.brand);
   const links = navItems.slice(0, 5);
+  const cartBtnRef = useRef<HTMLButtonElement>(null);
+
+  // Replay the badge pulse with a class toggle instead of remounting the button
+  // (remounting dropped focus and re-triggered the icon animation on every add).
+  useEffect(() => {
+    const el = cartBtnRef.current;
+    if (!el || cart.pulse === 0) return;
+    el.classList.remove('is-pulse');
+    void el.offsetWidth;
+    el.classList.add('is-pulse');
+    const timer = window.setTimeout(() => el.classList.remove('is-pulse'), 620);
+    return () => window.clearTimeout(timer);
+  }, [cart.pulse]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -86,9 +99,9 @@ export const Header: React.FC<HeaderProps> = ({
               {theme === 'dark' ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
             </button>
             <button
+              ref={cartBtnRef}
               type="button"
-              className={`ks-icon-btn ks-cart-btn ${cart.pulse > 0 ? 'is-pulse' : ''}`}
-              key={cart.pulse}
+              className="ks-icon-btn ks-cart-btn"
               onClick={() => cart.setOpen(true)}
               aria-label={`Open ${config.cart.label} — ${cart.count} items`}
             >

@@ -1,7 +1,7 @@
 /* ==========================================================================
    KH DIGITAL — UNIQUE PER-SITE LUXURY MOTION SIGNATURES
-   20 distinct profiles: seamless auto-slide reels + unique reveal/ambient choreography.
-   Each luxury site receives its own [data-motion="..."] key.
+   21 distinct profiles: seamless auto-slide reels + unique reveal/ambient choreography.
+   Each luxury site (20 concepts + the Qila Industries flagship) receives its own [data-motion="..."] key.
    ========================================================================== */
 
 /* ── Auto-Slide Featured Collection Reel ───────────────────────────────── */
@@ -9,6 +9,7 @@
   overflow: hidden;
   width: 100%;
   padding-block: 10px 22px;
+  touch-action: pan-y;
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
 }
@@ -234,6 +235,14 @@
 [data-motion='horizon-sweep'].ks-anim [data-reveal] { transform: translateX(48px); }
 [data-motion='ribbon-drift'].ks-anim [data-reveal] { transform: translateY(20px) skewY(1.2deg); }
 [data-motion='mirror-reveal'].ks-anim [data-reveal] { clip-path: inset(0 50% 0 50%); transform: none; }
+
+/* 21 · Fortress Monolith Rise (Qila Industries flagship — stepped, weighty settle) */
+[data-motion='fortress-rise'].ks-anim [data-reveal] {
+  transform: translateY(44px) scale(0.965);
+  clip-path: inset(100% 0 0 0);
+  transition-duration: 1.35s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
 
 /* Clear transforms, clips, and blurs on ALL motion modes once revealed */
 [data-motion].ks-anim [data-reveal].is-in,

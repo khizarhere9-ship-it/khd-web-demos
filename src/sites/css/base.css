@@ -246,7 +246,11 @@ html.lenis, html.lenis body { height: auto; }
 .ks-marquee { display: flex; overflow: hidden; width: 100%; user-select: none; }
 .ks-mtrack { display: flex; align-items: center; width: max-content; flex: none; animation: ks-marquee var(--ks-mdur, 30s) linear infinite; }
 .ks-mtrack.is-rev { animation-name: ks-marquee-rev; }
-.ks-marquee:hover .ks-mtrack { animation-play-state: paused; }
+/* Pause on desktop hover only; touch devices pause while held via JS and resume on release. */
+@media (hover: hover) and (pointer: fine) {
+  .ks-marquee:hover .ks-mtrack { animation-play-state: paused; }
+}
+.ks-marquee.is-held .ks-mtrack { animation-play-state: paused; }
 
 /* ── Header ─────────────────────────────────────────────────── */
 .ks-head {

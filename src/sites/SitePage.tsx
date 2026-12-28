@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Navigate, useParams } from 'react-router-dom';
 import type { SiteConfig } from './types';
-import { getSite, ALL_SITES } from './registry';
+import { getSite, ENGINE_SITES } from './registry';
 import { getSiteMotion } from './motion';
 import { SHOWROOM_CATEGORIES } from '../data/categories';
 import { paletteVars } from './color';
@@ -32,7 +32,7 @@ const SiteView: React.FC<{ site: SiteConfig }> = ({ site }) => {
   const rootRef = useRef<HTMLDivElement>(null);
   const scrolled = useScrolled(10);
   const lenisRef = useSmoothScroll(Boolean(site.smooth), site.slug);
-  const motion = useMemo(() => getSiteMotion(site, ALL_SITES), [site]);
+  const motion = useMemo(() => getSiteMotion(site, ENGINE_SITES), [site]);
 
   useSiteFonts(site.display, site.body);
   useReveal(rootRef, `${site.slug}:${theme}`, animReady);

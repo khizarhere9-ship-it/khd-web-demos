@@ -1,6 +1,7 @@
 /**
  * KH Digital — Concept Site System types
- * 60 independently designed 2D concept websites (4 new per category + the existing flagship).
+ * 64 independently designed 2D concept websites (4 new per category across 16 categories)
+ * plus the engine-built Qila Industries flagship for the 16th category.
  * Every concept carries its own house, palette, typography, hero archetype, section mix and cart.
  */
 
@@ -158,8 +159,8 @@ export interface SiteConfig {
   slug: string;
   /** Category id (restaurant, clothing, ...) */
   category: string;
-  /** Variant index among the 4 new concepts */
-  variant: 1 | 2 | 3 | 4;
+  /** Variant index among the 4 new concepts (5 = engine-built flagship, never listed in ALL_SITES) */
+  variant: 1 | 2 | 3 | 4 | 5;
   brand: string;
   /** Short monogram override (auto-generated when omitted) */
   mark?: string;

@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Sparkles } from 'lucide-react';
 import type { Cta, HeroConfig, SiteConfig, Stat } from './types';
 import { pad2, parseRich, stripRich } from './util';
 import { SmartLink } from './SmartLink';
+import { useHoldPause } from './hooks';
 
 interface HeroProps {
   config: SiteConfig;
@@ -125,16 +126,17 @@ const SliderHero: React.FC<HeroProps> = ({ config, categoryTitle, onAnchor }) =>
   const slides = h.slides && h.slides.length > 0 ? h.slides : [{ tag: categoryTitle, title: stripRich(h.title.join(' ')), text: h.lead }];
   const [idx, setIdx] = useState(0);
   const [paused, setPaused] = useState(false);
+  const { held, bind } = useHoldPause();
   const timer = useRef<number | null>(null);
   const count = slides.length;
 
   useEffect(() => {
-    if (paused || count < 2) return;
+    if (paused || held || count < 2) return;
     timer.current = window.setInterval(() => setIdx((i) => (i + 1) % count), 6200);
     return () => {
       if (timer.current) window.clearInterval(timer.current);
     };
-  }, [paused, count]);
+  }, [paused, held, count]);
 
   const go = (n: number) => setIdx((n + count) % count);
 
@@ -164,6 +166,7 @@ const SliderHero: React.FC<HeroProps> = ({ config, categoryTitle, onAnchor }) =>
           style={d(280)}
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
+          {...bind}
           role="region"
           aria-roledescription="carousel"
           aria-label={`${config.brand} highlights`}
@@ -464,6 +467,7 @@ const TickerHero: React.FC<HeroProps> = ({ config, categoryTitle, onAnchor }) =>
   }, [h.title, config.brand]);
   const reps = tokens.length < 3 ? 5 : 4;
   const plainTitle = stripRich(h.title.join(' '));
+  const { held, bind } = useHoldPause();
 
   return (
     <section className="ks-hero ks-hero-ticker">
@@ -472,7 +476,7 @@ const TickerHero: React.FC<HeroProps> = ({ config, categoryTitle, onAnchor }) =>
         <span className="ks-eyebrow">{h.eyebrow}</span>
         <span className="ks-poster-meta">{h.caption ?? `${config.brand} — ${categoryTitle}`}</span>
       </div>
-      <div className="ks-ticker-band" aria-hidden="true">
+      <div className={`ks-ticker-band ${held ? 'is-held' : ''}`} aria-hidden="true" {...bind}>
         <div className="ks-ticker-line">
           <div className="ks-mtrack" style={{ '--ks-mdur': '38s' } as React.CSSProperties}>
             {Array.from({ length: reps }).flatMap((_, r) =>

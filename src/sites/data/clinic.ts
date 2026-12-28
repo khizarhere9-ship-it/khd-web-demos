@@ -170,6 +170,8 @@ export const CLINIC_SITES: SiteConfig[] = [
     about:
       'A gentle obstetrics, gynaecology and paediatric clinic in Gulberg, Lahore, where consultants take time to listen, evening hours fit around family life and a supervised play corner keeps little ones content.',
     house: 'riviera',
+    cursor: true,
+    smooth: true,
     defaultTheme: 'light',
     light: P('#FBF2EC', '#2C1F22', '#8A5CC7'),
     dark: P('#17121D', '#F6EEF7', '#C9A2F5'),

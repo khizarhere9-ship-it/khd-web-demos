@@ -14,9 +14,9 @@ export interface SiteMotionProfile {
 }
 
 /**
- * 20 completely distinct motion signatures — one unique profile for each of
- * the 20 luxury sites (maison, noir, riviera, deco), so no two luxury sites
- * share the exact same animation.
+ * 21 completely distinct motion signatures — one unique profile for each of
+ * the 20 luxury concept sites (maison, noir, riviera, deco) plus the
+ * engine-built Qila Industries flagship (deco, 16th category).
  */
 export const LUXURY_MOTION_PROFILES: readonly SiteMotionProfile[] = [
   { id: 'auto-reel-l', kind: 'auto-slide', label: 'Silk Reel Left', dir: 'left', speed: 28 },
@@ -39,6 +39,7 @@ export const LUXURY_MOTION_PROFILES: readonly SiteMotionProfile[] = [
   { id: 'ink-wipe', kind: 'choreographed', label: 'Diagonal Ink Wipe' },
   { id: 'soft-focus', kind: 'choreographed', label: 'Warm Soft Focus' },
   { id: 'mirror-reveal', kind: 'auto-slide', label: 'Mirror Glide Left', dir: 'left', speed: 36 },
+  { id: 'fortress-rise', kind: 'choreographed', label: 'Fortress Monolith Rise' },
 ] as const;
 
 const STANDARD_MOTION_IDS = [
@@ -66,8 +67,8 @@ function hashSlug(slug: string): number {
 
 /**
  * Returns a unique motion profile for every luxury site (maison/noir/riviera/deco)
- * based on its deterministic position in the 20 luxury sites list, and a varied
- * profile for non-luxury concept sites.
+ * based on its deterministic position in the luxury sites list (20 concepts + the
+ * Qila Industries flagship = 21), and a varied profile for non-luxury concept sites.
  */
 const LUXURY_HOUSES = new Set(['maison', 'noir', 'riviera', 'deco']);
 

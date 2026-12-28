@@ -7,7 +7,7 @@ export interface ShowroomCategory {
   route: string;
   categoryName: string;
   brandName: string;
-  group: 'Food & Hospitality' | 'Retail & Lifestyle' | 'Services & Wellness' | 'Property & Business';
+  group: 'Food & Hospitality' | 'Retail & Lifestyle' | 'Services & Wellness' | 'Property & Business' | 'Industrial & Energy';
   status: IndustryStatus;
   shortDescription: string;
   urduSummary: string;
@@ -262,6 +262,23 @@ export const SHOWROOM_CATEGORIES: ShowroomCategory[] = [
     features: ['8 services', '6 case studies', 'Multi-step brief', 'Team directory'],
     previewImage: '/assets/industries/agency/workshop.jpg',
   },
+  {
+    id: 'industrial',
+    number: '16',
+    slug: 'industrial',
+    route: '/site/qila-industries',
+    categoryName: 'Industrial, Electrical & Solar',
+    brandName: 'QILA INDUSTRIES',
+    group: 'Industrial & Energy',
+    status: 'live',
+    shortDescription:
+      'Flagship industrial group uniting mechanical works, electrical power systems, utility-scale solar and precision hardware under one roof since 1978.',
+    urduSummary: 'Industrial group flagship: mechanical, electrical, solar aur hardware — ek hi standard, ek hi team.',
+    palette: { bg: '#08120F', text: '#F1E9D8', accent: '#D4AF5E' },
+    fonts: 'Limelight + Jost',
+    features: ['4 divisions in one group', '4-slide sector hero', 'Division packages & enquiry panel', 'Slow cursor, smooth scroll & light/dark modes'],
+    previewImage: '/assets/industries/industrial/plant.jpg',
+  },
 ];
 
 export const CATEGORY_GROUPS = [
@@ -270,4 +287,5 @@ export const CATEGORY_GROUPS = [
   'Retail & Lifestyle',
   'Services & Wellness',
   'Property & Business',
+  'Industrial & Energy',
 ] as const;

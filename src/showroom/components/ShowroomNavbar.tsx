@@ -1,14 +1,14 @@
-import React, { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import React, { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { ThemePreference } from '../../shared/theme/useBrandTheme';
 import { ThemeSwitcher } from '../../shared/theme/ThemeSwitcher';
 
 const LINKS = [
-  { label: 'Home', to: '/' },
-  { label: 'Experiences', to: '/categories' },
-  { label: 'Studio', to: '/about' },
-  { label: 'Contact', to: '/contact' },
+  { label: 'Home', to: '/', hint: 'Cover' },
+  { label: 'Experiences', to: '/categories', hint: '16 worlds' },
+  { label: 'Studio', to: '/about', hint: 'Approach' },
+  { label: 'Contact', to: '/contact', hint: 'Start a project' },
 ];
 
 interface ShowroomNavbarProps {
@@ -23,25 +23,63 @@ export const ShowroomNavbar: React.FC<ShowroomNavbarProps> = ({
   onThemeChange,
 }) => {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const progressRef = useRef<HTMLSpanElement>(null);
+  const location = useLocation();
+
+  useEffect(() => {
+    setOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      if (progressRef.current) progressRef.current.style.transform = `scaleX(${ratio})`;
+      setScrolled((prev) => {
+        const next = window.scrollY > 10;
+        return prev === next ? prev : next;
+      });
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
 
   return (
-    <header className="sr-header">
-      <div className="sr-wrap flex h-[72px] items-center justify-between gap-4">
-        <Link to="/" className="flex items-center gap-3" aria-label="KH Digital Showroom home" onClick={() => setOpen(false)}>
-          <img
-            src="/assets/showroom/kh-monogram.jpg"
-            alt="KH Digital Showroom monogram"
-            className="h-10 w-10 rounded-[10px] border border-[var(--sr-line)] object-cover"
-          />
-          <span className="leading-none">
-            <span className="sr-display block text-[22px] tracking-[-0.01em] text-[var(--sr-ink)]">KH Digital</span>
-            <span className="mt-0.5 block text-[9.5px] font-bold uppercase tracking-[0.24em] text-[var(--sr-muted)]">
-              Industry Showroom
-            </span>
+    <header className={`sr-header ${scrolled ? 'is-scrolled' : ''}`}>
+      <div className="sr-wrap sr-header-inner">
+        <Link to="/" className="sr-brand" aria-label="KH Digital Showroom home" onClick={() => setOpen(false)}>
+          <span className="sr-brand-mark">
+            <img src="/assets/showroom/kh-monogram.jpg" alt="" />
+          </span>
+          <span>
+            <span className="sr-brand-name">KH Digital</span>
+            <span className="sr-brand-sub">The Showroom · 16 Worlds</span>
           </span>
         </Link>
 
-        <nav aria-label="Showroom navigation" className="hidden items-center gap-9 lg:flex">
+        <nav aria-label="Showroom navigation" className="sr-nav">
           {LINKS.map((link) => (
             <NavLink
               key={link.to}
@@ -54,13 +92,19 @@ export const ShowroomNavbar: React.FC<ShowroomNavbarProps> = ({
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="sr-header-actions">
           {onThemeChange && (
-            <div className="hidden sm:block">
-              <ThemeSwitcher preference={themePreference} onChange={onThemeChange} variant={resolvedTheme} compact />
+            <div className="sr-header-theme">
+              <ThemeSwitcher
+                preference={themePreference}
+                onChange={onThemeChange}
+                variant={resolvedTheme}
+                compact
+                surface="showroom"
+              />
             </div>
           )}
-          <Link to="/contact" className="sr-btn sr-btn-sm hidden sm:inline-flex">
+          <Link to="/contact" className="sr-btn sr-btn-sm sr-header-cta">
             <span>Start a project</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
@@ -68,39 +112,44 @@ export const ShowroomNavbar: React.FC<ShowroomNavbarProps> = ({
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
+            aria-controls="showroom-mobile-nav"
             aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--sr-line)] text-[var(--sr-ink)] lg:hidden"
+            className="sr-menu-btn"
           >
             {open ? <X className="h-[18px] w-[18px]" /> : <Menu className="h-[18px] w-[18px]" />}
           </button>
         </div>
       </div>
 
+      <span ref={progressRef} className="sr-progress" aria-hidden="true" />
+
       {open && (
-        <nav aria-label="Mobile navigation" className="border-t border-[var(--sr-line)] bg-[var(--sr-bg)] lg:hidden">
-          <div className="sr-wrap flex flex-col py-4">
+        <nav id="showroom-mobile-nav" aria-label="Mobile navigation" className="sr-mobile">
+          <div className="sr-wrap sr-mobile-inner">
             {LINKS.map((link) => (
               <NavLink
                 key={link.to}
                 to={link.to}
                 end={link.to === '/'}
                 onClick={() => setOpen(false)}
-                className={({ isActive }) =>
-                  `flex items-center justify-between border-b border-[var(--sr-line)] py-4 text-sm font-bold uppercase tracking-[0.12em] ${
-                    isActive ? 'text-[var(--sr-accent-text)]' : 'text-[var(--sr-ink)]'
-                  }`
-                }
+                className={({ isActive }) => `sr-mobile-link ${isActive ? 'active' : ''}`}
               >
                 <span>{link.label}</span>
-                <ArrowUpRight className="h-4 w-4 opacity-50" />
+                <small>{link.hint}</small>
               </NavLink>
             ))}
-            <div className="mt-5 flex items-center justify-between gap-3">
+            <div className="sr-mobile-foot">
               {onThemeChange && (
-                <ThemeSwitcher preference={themePreference} onChange={onThemeChange} variant={resolvedTheme} />
+                <ThemeSwitcher
+                  preference={themePreference}
+                  onChange={onThemeChange}
+                  variant={resolvedTheme}
+                  surface="showroom"
+                />
               )}
-              <Link to="/contact" onClick={() => setOpen(false)} className="sr-btn sr-btn-sm flex-1">
+              <Link to="/contact" onClick={() => setOpen(false)} className="sr-btn sr-btn-sm">
                 Start a project
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </div>
           </div>

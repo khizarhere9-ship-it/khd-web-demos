@@ -1,6 +1,7 @@
 import React, { Suspense, lazy, useEffect } from 'react';
 import {
   BrowserRouter,
+  Navigate,
   Outlet,
   Route,
   Routes,
@@ -19,7 +20,7 @@ import {
 } from './shared/skeletons/ShowroomSkeletons';
 import { useBrandTheme } from './shared/theme/useBrandTheme';
 
-// Lazy-loaded isolated modules for all 15 industry experiences
+// 14 isolated legacy industry experiences (k_H Restaurant is mounted separately)
 const RestaurantIndustry = lazy(() => import('./industries/restaurant/index'));
 const ClothingIndustry = lazy(() => import('./industries/clothing/index'));
 const JewelleryIndustry = lazy(() => import('./industries/jewellery/index'));
@@ -36,7 +37,7 @@ const AutomobileIndustry = lazy(() => import('./industries/automobile/index'));
 const EventsIndustry = lazy(() => import('./industries/events/index'));
 const AgencyIndustry = lazy(() => import('./industries/agency/index'));
 
-// KH Digital concept engine — 60 new 2D concept websites + collection chooser
+// KH Digital concept engine — 64 new 2D concept websites + Qila flagship + collection chooser
 const SelectionPage = lazy(() =>
   import('./showroom/pages/SelectionPage').then((m) => ({ default: m.SelectionPage }))
 );
@@ -106,7 +107,7 @@ export default function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Route>
 
-        {/* Concept websites — /site/:slug (60 new 2D sites from the concept engine) */}
+        {/* Concept websites — /site/:slug (64 new 2D sites + the engine-built Qila Industries flagship) */}
         <Route
           path="/site/:slug"
           element={
@@ -115,6 +116,9 @@ export default function App() {
             </Suspense>
           }
         />
+
+        {/* Category 16: legacy-style path opens the Qila Industries flagship */}
+        <Route path="/industrial/*" element={<Navigate to="/site/qila-industries" replace />} />
 
         {/* Category 01: Isolated Existing k_H Restaurant Experience */}
         <Route

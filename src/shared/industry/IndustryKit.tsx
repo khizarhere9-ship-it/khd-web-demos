@@ -131,7 +131,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
             aria-label={open ? 'Close menu' : 'Open menu'}
             className="ik-icon-btn"
           >
-            {open ? <X className="h-4.5 w-4.5" /> : <Menu className="h-4.5 w-4.5" />}
+            {open ? <X className="h-[18px] w-[18px]" /> : <Menu className="h-[18px] w-[18px]" />}
           </button>
         </div>
       </div>
@@ -252,18 +252,34 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
   </footer>
 );
 
-export const Marquee: React.FC<{ items: string[]; className?: string }> = ({ items, className = '' }) => (
-  <div className={`ik-marquee border-y border-[var(--ik-line)] py-4 ${className}`} aria-hidden="true">
-    <div className="ik-marquee-track">
-      {[...items, ...items].map((item, i) => (
-        <span key={`${item}-${i}`} className="ik-display mx-6 inline-flex items-center gap-6 text-xl uppercase tracking-[0.08em] sm:text-2xl">
-          {item}
-          <span className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--ik-accent)]" />
-        </span>
-      ))}
+export const Marquee: React.FC<{ items: string[]; className?: string }> = ({ items, className = '' }) => {
+  const [held, setHeld] = useState(false);
+  const release = () => setHeld(false);
+  return (
+    <div
+      className={`ik-marquee border-y border-[var(--ik-line)] py-4 ${held ? 'is-held' : ''} ${className}`}
+      aria-hidden="true"
+      onPointerDown={(e) => {
+        if (e.pointerType !== 'mouse') setHeld(true);
+      }}
+      onPointerUp={release}
+      onPointerCancel={release}
+      onPointerLeave={release}
+      onTouchStart={() => setHeld(true)}
+      onTouchEnd={release}
+      onTouchCancel={release}
+    >
+      <div className="ik-marquee-track">
+        {[...items, ...items].map((item, i) => (
+          <span key={`${item}-${i}`} className="ik-display mx-6 inline-flex items-center gap-6 text-xl uppercase tracking-[0.08em] sm:text-2xl">
+            {item}
+            <span className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--ik-accent)]" />
+          </span>
+        ))}
+      </div>
     </div>
-  </div>
-);
+  );
+};
 
 export const DemoNotice: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className = '' }) => (
   <p className={`rounded-[max(2px,calc(var(--ik-radius)-4px))] border border-[var(--ik-line)] bg-[var(--ik-surface)] px-4 py-3 text-xs leading-relaxed ik-muted ${className}`}>

@@ -6,8 +6,9 @@ import { FeatureIcon } from './icons';
 import { money, pad2, parseRich, stripRich } from './util';
 import { SmartLink } from './SmartLink';
 import { SectionHead, d, splitNote } from './sectionBits';
-import { ALL_SITES } from './registry';
+import { ENGINE_SITES } from './registry';
 import { getSiteMotion } from './motion';
+import { useHoldPause } from './hooks';
 
 export interface SectionProps {
   section: SectionConfig;
@@ -24,9 +25,10 @@ export const MarqueeSection: React.FC<SectionProps> = ({ section, index, config 
   let seq = [...base];
   while (seq.length < 6) seq = [...seq, ...base];
   const dur = section.layout === 'fast' ? 18 : section.layout === 'slow' ? 46 : 30;
+  const { held, bind } = useHoldPause();
   return (
     <div id={`s-${index + 1}`} className={`ks-mq-band ks-band ${section.layout === 'tilt' ? 'is-tilt' : ''}`}>
-      <div className="ks-marquee" aria-hidden="true">
+      <div className={`ks-marquee ${held ? 'is-held' : ''}`} aria-hidden="true" {...bind}>
         <div className="ks-mtrack" style={{ '--ks-mdur': `${dur}s` } as React.CSSProperties}>
           {Array.from({ length: 2 }).flatMap((_, rep) =>
             seq.map((w, i) => (
@@ -151,18 +153,20 @@ const ItemCard: React.FC<{ item: SiteItem; config: SiteConfig; delay: number; no
 export const CollectionSection: React.FC<SectionProps> = ({ section, index, config, onAnchor, alt }) => {
   const layout = section.layout && ['grid', 'rail', 'list', 'mosaic', 'feature'].includes(section.layout) ? section.layout : 'grid';
   const items = section.items ?? [];
-  const motion = getSiteMotion(config, ALL_SITES);
+  const motion = getSiteMotion(config, ENGINE_SITES);
   const useAutoReel = motion.kind === 'auto-slide' && items.length >= 3;
   const [reelPaused, setReelPaused] = useState(false);
+  const { held, bind } = useHoldPause();
+  const pausedNow = reelPaused || held;
   return (
     <section id={`s-${index + 1}`} className={`ks-sec ${alt ? 'ks-sec-alt' : ''}`}>
       <div className="ks-wrap">
         <SectionHead section={section} />
         {useAutoReel ? (
           <>
-            <div className="ks-autoreel" aria-label="Auto-sliding showcase">
+            <div className="ks-autoreel" aria-label="Auto-sliding showcase" {...bind}>
               <div
-                className={`ks-autoreel-track ${motion.dir === 'right' ? 'is-rev' : ''} ${reelPaused ? 'is-paused' : ''}`}
+                className={`ks-autoreel-track ${motion.dir === 'right' ? 'is-rev' : ''} ${pausedNow ? 'is-paused' : ''}`}
                 style={{ '--ks-reel-dur': `${motion.speed ?? 32}s` } as React.CSSProperties}
               >
                 <div className="ks-autoreel-set">
@@ -179,8 +183,8 @@ export const CollectionSection: React.FC<SectionProps> = ({ section, index, conf
             </div>
             <div className="ks-autoreel-controls">
               <span className="ks-autoreel-hint">
-                <span className={`ks-autoreel-dot ${reelPaused ? 'is-paused' : ''}`} aria-hidden="true" />
-                {reelPaused ? 'Paused' : 'Auto-sliding'} · {motion.label}
+                <span className={`ks-autoreel-dot ${pausedNow ? 'is-paused' : ''}`} aria-hidden="true" />
+                {reelPaused ? 'Paused' : held ? 'Hold to pause' : 'Auto-sliding'} · {motion.label}
               </span>
               <button
                 type="button"

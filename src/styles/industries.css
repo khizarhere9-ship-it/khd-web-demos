@@ -246,9 +246,12 @@
 .ik-rise { animation: ikRise 700ms cubic-bezier(.2,.7,.2,1) both; }
 .ik-rise-1 { animation-delay: 90ms; }
 .ik-rise-2 { animation-delay: 180ms; }
-.ik-marquee { overflow: hidden; white-space: nowrap; }
+.ik-marquee { overflow: hidden; white-space: nowrap; touch-action: pan-y; }
 .ik-marquee-track { display: inline-flex; width: max-content; animation: ikMarquee 36s linear infinite; }
-.ik-marquee:hover .ik-marquee-track { animation-play-state: paused; }
+@media (hover: hover) and (pointer: fine) {
+  .ik-marquee:hover .ik-marquee-track { animation-play-state: paused; }
+}
+.ik-marquee.is-held .ik-marquee-track { animation-play-state: paused; }
 .ik-pulse { animation: ikPulse 2.4s ease-in-out infinite; }
 .ik-grid-lines { background-image: linear-gradient(var(--ik-line) 1px, transparent 1px), linear-gradient(90deg, var(--ik-line) 1px, transparent 1px); background-size: 64px 64px; }
 

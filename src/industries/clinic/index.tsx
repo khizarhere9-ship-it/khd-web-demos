@@ -407,7 +407,7 @@ function ClinicHome() {
               <div className="absolute -left-2 top-6 hidden w-[190px] rounded-[var(--ik-radius)] border border-[var(--ik-line)] bg-[var(--ik-surface)] p-4 shadow-[0_20px_45px_-28px_rgba(14,42,43,0.5)] sm:block lg:-left-8">
                 <div className="flex items-center gap-3">
                   <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--ik-surface-2)] text-[var(--ik-accent-text)]">
-                    <Clock className="h-4.5 w-4.5" aria-hidden="true" />
+                    <Clock className="h-[18px] w-[18px]" aria-hidden="true" />
                   </span>
                   <div>
                     <p className="text-[9px] font-bold uppercase tracking-[0.16em] ik-muted">Demo hours</p>
@@ -784,7 +784,7 @@ function ClinicDepartmentDetail() {
               <img src={`${IMG}/${dept.img}.jpg`} alt={`${dept.name} — illustrative healthcare photography`} className="aspect-[4/3] w-full object-cover" />
             </div>
             <div className="mt-4 flex items-center gap-3 rounded-[var(--ik-radius)] border border-[var(--ik-line)] bg-[var(--ik-surface)] px-5 py-4">
-              <Clock className="h-4.5 w-4.5 shrink-0 text-[var(--ik-accent-text)]" aria-hidden="true" />
+              <Clock className="h-[18px] w-[18px] shrink-0 text-[var(--ik-accent-text)]" aria-hidden="true" />
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-[0.16em] ik-muted">Sample clinic hours</p>
                 <p className="text-sm font-bold tabular-nums">{dept.hours}</p>

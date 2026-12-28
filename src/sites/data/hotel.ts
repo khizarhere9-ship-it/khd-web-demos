@@ -195,6 +195,8 @@ export const HOTEL_SITES: SiteConfig[] = [
     about:
       'A Mediterranean-inspired coastal resort on Karachi’s French Beach with 42 rooms, suites and villas, two sea-facing pools, a private cove with kayaks and a charcoal kitchen that serves long lunches under whitewashed arches.',
     house: 'riviera',
+    cursor: true,
+    smooth: true,
     defaultTheme: 'light',
     light: P('#FBF4E8', '#173A34', '#E8674A'),
     dark: P('#10201F', '#F6EFE2', '#FF9776'),
