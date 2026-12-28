@@ -172,7 +172,7 @@
 [data-house='cinema'] .ks-img > img { filter: saturate(0.92) contrast(1.05); }
 [data-house='cinema'] .ks-anim [data-reveal] { transform: translateY(26px) scale(0.985); filter: blur(8px); }
 [data-house='cinema'] .ks-anim [data-reveal].is-in,
-[data-house='cinema'] .ks-anim [data-reveal][data-in='true'] { filter: blur(0); }
+[data-house='cinema'] .ks-anim [data-reveal][data-in='true'] { opacity: 1; transform: none; filter: blur(0); }
 [data-house='cinema'] .ks-item { background: var(--ks-surface); border: 1px solid var(--ks-line); border-radius: 14px; padding: 0; overflow: hidden; box-shadow: none; }
 [data-house='cinema'] .ks-item:hover { transform: translateY(-6px); box-shadow: 0 34px 70px -34px var(--ks-shot); border-color: var(--ks-accent-mid); }
 [data-house='cinema'] .ks-item-media { border-radius: 0; }
