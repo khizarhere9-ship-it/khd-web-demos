@@ -4,23 +4,52 @@
    Each luxury site (20 concepts + the Qila Industries flagship) receives its own [data-motion="..."] key.
    ========================================================================== */
 
-/* ── Auto-Slide Featured Collection Reel ───────────────────────────────── */
+/* ── Auto-Slide Featured Collection Reel (native scrollLeft — iOS Safari safe) ── */
+.ks-autoreel-wrap {
+  position: relative;
+  width: 100%;
+}
+.ks-autoreel-wrap::before,
+.ks-autoreel-wrap::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(14px, 3vw, 32px);
+  z-index: 4;
+  pointer-events: none;
+}
+.ks-autoreel-wrap::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--ks-bg), transparent);
+}
+.ks-autoreel-wrap::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--ks-bg), transparent);
+}
+.ks-sec-alt .ks-autoreel-wrap::before {
+  background: linear-gradient(90deg, var(--ks-bg-2), transparent);
+}
+.ks-sec-alt .ks-autoreel-wrap::after {
+  background: linear-gradient(270deg, var(--ks-bg-2), transparent);
+}
 .ks-autoreel {
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
   width: 100%;
   padding-block: 10px 22px;
-  touch-action: pan-y;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overscroll-behavior-x: contain;
+}
+.ks-autoreel::-webkit-scrollbar {
+  display: none;
 }
 .ks-autoreel-track {
   display: flex;
   width: max-content;
-  animation: ks-marquee var(--ks-reel-dur, 32s) linear infinite;
-  will-change: transform;
-}
-.ks-autoreel-track.is-rev {
-  animation-name: ks-marquee-rev;
 }
 .ks-autoreel-set {
   display: flex;
@@ -28,16 +57,13 @@
   gap: clamp(14px, 2vw, 26px);
   padding-right: clamp(14px, 2vw, 26px);
 }
-@media (hover: hover) and (pointer: fine) {
-  .ks-autoreel:hover .ks-autoreel-track {
-    animation-play-state: paused;
-  }
-}
-.ks-autoreel-track.is-paused {
-  animation-play-state: paused;
-}
 .ks-autoreel-set > .ks-item {
-  flex: 0 0 clamp(232px, 26vw, 330px);
+  flex: 0 0 clamp(238px, 68vw, 330px);
+}
+@media (min-width: 641px) {
+  .ks-autoreel-set > .ks-item {
+    flex: 0 0 clamp(250px, 26vw, 330px);
+  }
 }
 .ks-autoreel-controls {
   display: flex;
@@ -263,8 +289,7 @@
 
 /* Reduced motion safety */
 @media (prefers-reduced-motion: reduce) {
-  .ks-autoreel-track { animation: none !important; }
-  .ks-autoreel { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .ks-autoreel { overflow-x: auto; }
   .ks-autoreel-set[aria-hidden='true'] { display: none; }
   [data-motion] .ks-item-media::after,
   [data-motion] .ks-story-media .ks-img::after,

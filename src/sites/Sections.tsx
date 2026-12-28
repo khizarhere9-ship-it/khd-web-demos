@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { ArrowRight, Check, Plus, Sparkles } from 'lucide-react';
 import type { SectionConfig, SiteConfig, SiteItem } from './types';
 import { useCart } from './cartStore';
@@ -9,6 +9,7 @@ import { SectionHead, d, splitNote } from './sectionBits';
 import { ENGINE_SITES } from './registry';
 import { getSiteMotion } from './motion';
 import { useHoldPause } from './hooks';
+import { AutoReel } from './AutoReel';
 
 export interface SectionProps {
   section: SectionConfig;
@@ -155,46 +156,20 @@ export const CollectionSection: React.FC<SectionProps> = ({ section, index, conf
   const items = section.items ?? [];
   const motion = getSiteMotion(config, ENGINE_SITES);
   const useAutoReel = motion.kind === 'auto-slide' && items.length >= 3;
-  const [reelPaused, setReelPaused] = useState(false);
-  const { held, bind } = useHoldPause();
-  const pausedNow = reelPaused || held;
   return (
     <section id={`s-${index + 1}`} className={`ks-sec ${alt ? 'ks-sec-alt' : ''}`}>
       <div className="ks-wrap">
         <SectionHead section={section} />
         {useAutoReel ? (
-          <>
-            <div className="ks-autoreel" aria-label="Auto-sliding showcase" {...bind}>
-              <div
-                className={`ks-autoreel-track ${motion.dir === 'right' ? 'is-rev' : ''} ${pausedNow ? 'is-paused' : ''}`}
-                style={{ '--ks-reel-dur': `${motion.speed ?? 32}s` } as React.CSSProperties}
-              >
-                <div className="ks-autoreel-set">
-                  {items.map((item, i) => (
-                    <ItemCard key={`a-${item.id}-${i}`} item={item} config={config} delay={0} noReveal />
-                  ))}
-                </div>
-                <div className="ks-autoreel-set" aria-hidden="true">
-                  {items.map((item, i) => (
-                    <ItemCard key={`b-${item.id}-${i}`} item={item} config={config} delay={0} noReveal />
-                  ))}
-                </div>
-              </div>
-            </div>
-            <div className="ks-autoreel-controls">
-              <span className="ks-autoreel-hint">
-                <span className={`ks-autoreel-dot ${pausedNow ? 'is-paused' : ''}`} aria-hidden="true" />
-                {reelPaused ? 'Paused' : held ? 'Hold to pause' : 'Auto-sliding'} · {motion.label}
-              </span>
-              <button
-                type="button"
-                className="ks-autoreel-toggle"
-                onClick={() => setReelPaused((p) => !p)}
-              >
-                {reelPaused ? 'Resume slide' : 'Pause slide'}
-              </button>
-            </div>
-          </>
+          <AutoReel
+            dir={motion.dir === 'right' ? 'right' : 'left'}
+            speedSec={motion.speed ?? 32}
+            label={motion.label}
+          >
+            {items.map((item, i) => (
+              <ItemCard key={`${item.id}-${i}`} item={item} config={config} delay={0} noReveal />
+            ))}
+          </AutoReel>
         ) : (
           <div className={`ks-items ks-items-${layout}`}>
             {items.map((item, i) => (
